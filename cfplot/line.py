@@ -31,7 +31,6 @@ def lineplot(
     color=None,
     xlog=False,
     ylog=False,
-    verbose=None,
     swap_xy=False,
     marker=None,
     markersize=5.0,
@@ -54,6 +53,7 @@ def lineplot(
     yaxis=True,
     titles=False,
     zorder=None,
+    verbose=None,  # deprecating
 ):
     """Create a line (graph) plot with optional markers.
 
@@ -171,17 +171,16 @@ def lineplot(
     Returns:
         None.
     """
-    if verbose:
-        logger.info("lineplot - making a line plot")
+    # TODO SLB deprecate verbose keyword in favour of log levels
+    logger.info("Making a line plot.")
 
     # Catch deprecated keywords
     if xname is not None or yname is not None:
-        logger.info(
-            "\nlineplot error\n"
-            "xname and yname are now deprecated keywords\n"
-            "Please use xlabel and ylabel\n"
+        raise ValueError(
+            "Lineplot error: "
+            "'xname' and 'yname' are now deprecated keywords. "
+            "Use 'xlabel' and 'ylabel' instead."
         )
-        return
 
     ##################
     # Open a new plot if necessary
@@ -230,9 +229,7 @@ def lineplot(
     ylabel_units = ""
 
     if cf_field:
-        # Extract data
-        if verbose:
-            logger.info("lineplot - CF field, extracting data")
+        logger.info("Lineplot: extracting data from a CF Field.")
 
         has_count = 0
         for mydim in list(f.dimension_coordinates()):
@@ -281,8 +278,7 @@ def lineplot(
                         errstr += f"{mydim},{ln},{f.construct(mydim).size}\n"
             raise Warning(errstr)
     else:
-        if verbose:
-            logger.info("lineplot - not a CF field, using passed data")
+        logger.debug("Lineplot: not a CF field, so using passed data.")
         errstr = ""
         if x is None or y is None:
             errstr = "lineplot error- must define both x and y"
@@ -292,7 +288,7 @@ def lineplot(
                 "a lineplot"
             )
         if errstr != "":
-            raise Warning(f"\n{errstr}\n")
+            raise Warning(errstr)
 
     # Z on y-axis
     ztype = None
@@ -328,8 +324,8 @@ def lineplot(
         plot_xlabel, plot_ylabel = plot_ylabel, plot_xlabel
 
     # Set data values
-    if verbose:
-        logger.info("lineplot - setting data values")
+    logger.debug("Lineplot: setting data values.")
+
     xpts = np.squeeze(x)
     ypts = np.squeeze(y)
     minx = np.min(x)
@@ -521,8 +517,7 @@ def lineplot(
             plot_ylabel += f"({yunits})"
 
     if swap_xy:
-        if verbose:
-            logger.info("lineplot - swapping x and y")
+        logger.info("Lineplot: swapping x and y.")
 
         xpts, ypts = ypts, xpts
         minx, miny = miny, minx
@@ -552,8 +547,7 @@ def lineplot(
         title_dims = utility.generate_titles(f)
 
     # Make graph
-    if verbose:
-        logger.info("lineplot - making graph")
+    logger.info("Lineplot: making graph.")
 
     xlabelalignment = plotvars.xtick_label_align
     ylabelalignment = plotvars.ytick_label_align
@@ -681,8 +675,9 @@ def lineplot(
     ##################
     # Save or view plot
     ##################
-    if auto_session and verbose:
-        logger.info("Saving or viewing plot")
+    if auto_session:
+        logger.info("Saving or viewing plot.")
+
     finalize_runtime_session(auto_session=auto_session, view=True)
 
 
