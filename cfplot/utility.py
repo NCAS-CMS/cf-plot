@@ -426,7 +426,7 @@ def calculate_levels(
     levels_step : scalar or None
         If given, generate levels with this step size instead of auto.
     verbose : bool or None
-        If True, print diagnostic messages.
+        If True, logger.info diagnostic messages.
 
     Returns
     -------
@@ -448,7 +448,7 @@ def calculate_levels(
 
     if levels_step is None:
         if verbose:
-            print("calculate_levels - generating automatic contour levels")
+            logger.info("calculate_levels - generating automatic contour levels")
 
         if level_spacing in ("outlier", "inspect"):
             hist = np.histogram(field, 100)[0]
@@ -473,7 +473,7 @@ def calculate_levels(
                 np.ma.min(dmin), np.ma.core.MaskedConstant
             ) or isinstance(np.ma.min(dmax), np.ma.core.MaskedConstant):
                 if verbose:
-                    print(
+                    logger.info(
                         "calculate_levels warning - data is entirely masked; "
                         "setting levels to 0 and 0.1"
                     )
@@ -525,7 +525,7 @@ def calculate_levels(
 
     else:
         if verbose:
-            print(
+            logger.info(
                 "calculate_levels - using specified step to generate contour levels"
             )
 
@@ -1204,32 +1204,32 @@ def cf_data_assign(
         if c.X:
             lons = np.squeeze(f.construct(mycoord).array)
             if verbose:
-                print("lons -", lons)
+                logger.info("lons -", lons)
             if np.size(lons) > 1:
                 has_lons = True
         if c.Y:
             lats = np.squeeze(f.construct(mycoord).array)
             if verbose:
-                print("lats -", lats)
+                logger.info("lats -", lats)
             if np.size(lats) > 1:
                 has_lats = True
         if c.Z:
             height = np.squeeze(f.construct(mycoord).array)
             if verbose:
-                print("height -", height)
+                logger.info("height -", height)
             if np.size(height) > 1:
                 has_height = True
         if c.T:
             time = np.squeeze(f.construct(mycoord).array)
             if verbose:
-                print("time -", time)
+                logger.info("time -", time)
             if np.size(time) > 1:
                 has_time = True
 
     field = np.squeeze(f.array)
 
     if str(f.dtype) == "bool":
-        print(
+        logger.info(
             "\n\n\n Warning - boolean data found - converting to integers\n\n\n"
         )
         g = deepcopy(f)

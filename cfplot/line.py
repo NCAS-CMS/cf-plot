@@ -169,11 +169,11 @@ def lineplot(
         None.
     """
     if verbose:
-        print("lineplot - making a line plot")
+        logger.info("lineplot - making a line plot")
 
     # Catch deprecated keywords
     if xname is not None or yname is not None:
-        print(
+        logger.info(
             "\nlineplot error\n"
             "xname and yname are now deprecated keywords\n"
             "Please use xlabel and ylabel\n"
@@ -229,7 +229,7 @@ def lineplot(
     if cf_field:
         # Extract data
         if verbose:
-            print("lineplot - CF field, extracting data")
+            logger.info("lineplot - CF field, extracting data")
 
         has_count = 0
         for mydim in list(f.dimension_coordinates()):
@@ -279,7 +279,7 @@ def lineplot(
             raise Warning(errstr)
     else:
         if verbose:
-            print("lineplot - not a CF field, using passed data")
+            logger.info("lineplot - not a CF field, using passed data")
         errstr = ""
         if x is None or y is None:
             errstr = "lineplot error- must define both x and y"
@@ -326,7 +326,7 @@ def lineplot(
 
     # Set data values
     if verbose:
-        print("lineplot - setting data values")
+        logger.info("lineplot - setting data values")
     xpts = np.squeeze(x)
     ypts = np.squeeze(y)
     minx = np.min(x)
@@ -519,7 +519,7 @@ def lineplot(
 
     if swap_xy:
         if verbose:
-            print("lineplot - swapping x and y")
+            logger.info("lineplot - swapping x and y")
 
         xpts, ypts = ypts, xpts
         minx, miny = miny, minx
@@ -550,7 +550,7 @@ def lineplot(
 
     # Make graph
     if verbose:
-        print("lineplot - making graph")
+        logger.info("lineplot - making graph")
 
     xlabelalignment = plotvars.xtick_label_align
     ylabelalignment = plotvars.ytick_label_align
@@ -679,7 +679,7 @@ def lineplot(
     # Save or view plot
     ##################
     if auto_session and verbose:
-        print("Saving or viewing plot")
+        logger.info("Saving or viewing plot")
     finalize_runtime_session(auto_session=auto_session, view=True)
 
 

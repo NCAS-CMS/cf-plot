@@ -1030,7 +1030,7 @@ def levs(min=None, max=None, step=None, manual=None, extend="both"):
     runtime = plotvars.runtime
 
     if all(val is not None for val in [min, max]) and step is None:
-        print(
+        logger.info(
             "\ncfp.levs error: when the min and max are specified "
             "a step also needs to be specified\n"
         )

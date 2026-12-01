@@ -147,8 +147,8 @@ def orca_check(x, verbose=False):
         and np.size(discont_upper_idx) == 1
     ):
         if verbose:
-            print("orca_check - one discontinutity")
-            print(discont_lower_idx, discont_mid_idx, discont_upper_idx)
+            logger.info("orca_check - one discontinutity")
+            logger.info(discont_lower_idx, discont_mid_idx, discont_upper_idx)
         v1 = float(discont_lower_idx[0])
         v2 = float(discont_mid_idx[0])
         v3 = float(discont_upper_idx[0])
@@ -156,7 +156,7 @@ def orca_check(x, verbose=False):
         spread = np.max(np.abs(np.diff([v1, v2, v3])))
 
         if verbose:
-            print(
+            logger.info(
                 f"orca_check spread is {np.max(np.abs(np.diff([v1, v2, v3])))}"
             )
 

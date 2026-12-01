@@ -327,43 +327,43 @@ def _process_color_scales():
                 "Perceptually uniform colour maps for use with continuous "
                 "data"
             )
-            print(title)
-            print("----------------------------------------------")
-            print("")
-            print(div)
-            print("Name               Scale")
-            print(div)
+            logger.info(title)
+            logger.info("----------------------------------------------")
+            logger.info("")
+            logger.info(div)
+            logger.info("Name               Scale")
+            logger.info(div)
 
         if category == "ncl_meteoswiss":
             scales = ncl_meteoswiss
             div = "================== ====="
             chars = 19
-            print("NCAR Command Language - MeteoSwiss colour maps")
-            print("----------------------------------------------")
-            print("")
-            print(div)
-            print("Name               Scale")
-            print(div)
+            logger.info("NCAR Command Language - MeteoSwiss colour maps")
+            logger.info("----------------------------------------------")
+            logger.info("")
+            logger.info(div)
+            logger.info("Name               Scale")
+            logger.info(div)
         if category == "ncl_small":
             scales = ncl_small
             div = "=================== ====="
             chars = 20
-            print("NCAR Command Language - small color maps (<50 colours)")
-            print("------------------------------------------------------")
-            print("")
-            print(div)
-            print("Name                Scale")
-            print(div)
+            logger.info("NCAR Command Language - small color maps (<50 colours)")
+            logger.info("------------------------------------------------------")
+            logger.info("")
+            logger.info(div)
+            logger.info("Name                Scale")
+            logger.info(div)
         if category == "ncl_large":
             scales = ncl_large
             div = "======================= ====="
             chars = 24
-            print("NCAR Command Language - large colour maps (>50 colours)")
-            print("-------------------------------------------------------")
-            print("")
-            print(div)
-            print("Name                    Scale")
-            print(div)
+            logger.info("NCAR Command Language - large colour maps (>50 colours)")
+            logger.info("-------------------------------------------------------")
+            logger.info("")
+            logger.info(div)
+            logger.info("Name                    Scale")
+            logger.info(div)
         if category == "ncl_color_blindness":
             scales = ncl_color_blindness
             div = "================ ====="
@@ -372,38 +372,38 @@ def _process_color_scales():
                 "NCAR Command Language - Enhanced to help with colour "
                 "blindness"
             )
-            print(title)
+            logger.info(title)
             title = (
                 "-----------------------------------------------------"
                 "---------"
             )
-            print(title)
-            print("")
-            print(div)
-            print("Name             Scale")
-            print(div)
+            logger.info(title)
+            logger.info("")
+            logger.info(div)
+            logger.info("Name             Scale")
+            logger.info(div)
             chars = 17
         if category == "orography":
             scales = orography
             div = "================ ====="
             chars = 17
-            print("Orography/bathymetry colour scales")
-            print("----------------------------------")
-            print("")
-            print(div)
-            print("Name             Scale")
-            print(div)
+            logger.info("Orography/bathymetry colour scales")
+            logger.info("----------------------------------")
+            logger.info("")
+            logger.info(div)
+            logger.info("Name             Scale")
+            logger.info(div)
             chars = 17
         if category == "idl_guide":
             scales = idl_guide
             div = "======= ====="
             chars = 8
-            print("IDL guide scales")
-            print("----------------")
-            print("")
-            print(div)
-            print("Name    Scale")
-            print(div)
+            logger.info("IDL guide scales")
+            logger.info("----------------")
+            logger.info("")
+            logger.info(div)
+            logger.info("Name    Scale")
+            logger.info(div)
             chars = 8
 
         for scale in scales:
@@ -432,11 +432,11 @@ def _process_color_scales():
             while len(name_pad) < chars:
                 name_pad = name_pad + " "
             fn = f"{name_pad}.. image:: images/colour_scales/{scale}.png"
-            print(fn)
+            logger.info(fn)
 
-        print(div)
-        print("")
-        print("")
+        logger.info(div)
+        logger.info("")
+        logger.info("")
 
 
 def cbar(
@@ -487,7 +487,7 @@ def cbar(
     """
 
     if verbose:
-        print("con - adding a colour bar")
+        logger.info("con - adding a colour bar")
 
     if fontsize is None:
         fontsize = plotvars.colorbar_fontsize

@@ -193,7 +193,7 @@ def traj(
         is_dsg = True
 
     if verbose:
-        print("traj - making a trajectory plot")
+        logger.info("traj - making a trajectory plot")
 
     if isinstance(f, cf.FieldList):
         errstr = (
@@ -290,7 +290,7 @@ def traj(
         levs = plotvars.levels
         if plotvars.levels is not None:
             if verbose:
-                print(
+                logger.info(
                     "traj - plotting different colour markers based on a "
                     "user set of levels"
                 )
@@ -299,7 +299,7 @@ def traj(
         else:
             # Automatic levels
             if verbose:
-                print("traj - generating automatic legend levels")
+                logger.info("traj - generating automatic legend levels")
             dmin = np.nanmin(data)
             dmax = np.nanmax(data)
             levs, mult = utility.gvals(dmin=dmin, dmax=dmax, mod=False)
@@ -353,9 +353,9 @@ def traj(
 
         if plot_linewidth > 0.0 or plot_markersize > 0.0:
             if verbose and track == 0 and linewidth > 0.0:
-                print("plotting lines")
+                logger.info("plotting lines")
             if verbose and track == 0 and markersize > 0.0:
-                print("plotting markers")
+                logger.info("plotting markers")
 
             if legend_lines is False:
                 for start, stop, x_segment, y_segment in _trajectory_segments(
@@ -410,7 +410,7 @@ def traj(
         # Plot vectors
         if vector:
             if verbose and track == 0:
-                print("plotting vectors")
+                logger.info("plotting vectors")
             if zorder is None:
                 plot_zorder = 101
             else:
