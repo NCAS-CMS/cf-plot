@@ -1,3 +1,4 @@
+import logging
 from copy import deepcopy
 
 import cartopy.crs as ccrs
@@ -18,6 +19,8 @@ from .map_runtime import (
     _ensure_map_axes,
 )
 from .state import plotvars
+
+logger = logging.getLogger(__name__)
 
 
 def _trajectory_segments(x, y):

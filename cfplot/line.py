@@ -1,3 +1,4 @@
+import logging
 from functools import wraps
 
 import cf
@@ -12,6 +13,8 @@ from .layout_runtime import (
 from .map_runtime import _apply_dim_titles
 from .state import plotvars
 from .utility import mapaxis
+
+logger = logging.getLogger(__name__)
 
 
 def lineplot(

@@ -6,6 +6,7 @@ refactored contour renderer so it no longer needs map setup from cfplot.py.
 
 from __future__ import annotations
 
+import logging
 from typing import Any
 
 import cartopy.crs as ccrs
@@ -13,6 +14,8 @@ import numpy as np
 
 from . import utility
 from .state import plotvars
+
+logger = logging.getLogger(__name__)
 
 
 def _apply_map_title(

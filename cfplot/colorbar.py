@@ -2,11 +2,15 @@
 
 from __future__ import annotations
 
+import logging
+
 import matplotlib
 import numpy as np
 
 from .colour import get_colour_scale_map
 from .state import plotvars
+
+logger = logging.getLogger(__name__)
 
 
 def cbar(

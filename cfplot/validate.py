@@ -1,6 +1,9 @@
+import logging
 from copy import deepcopy
 
 import numpy as np
+
+logger = logging.getLogger(__name__)
 
 
 def check_well_formed(field):

@@ -1,3 +1,4 @@
+import logging
 from copy import deepcopy
 
 import cartopy.crs as ccrs
@@ -15,6 +16,8 @@ from .map_runtime import (
 )
 from .state import plotvars
 from .validate import _check_data
+
+logger = logging.getLogger(__name__)
 
 
 def stream(

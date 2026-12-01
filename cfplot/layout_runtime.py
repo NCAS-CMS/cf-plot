@@ -6,6 +6,7 @@ contour.py while preserving behaviour.
 
 from __future__ import annotations
 
+import logging
 import os
 import shutil
 import subprocess
@@ -16,6 +17,8 @@ import matplotlib
 import matplotlib.pyplot as plot
 
 from .state import plotvars, reset_runtime_state
+
+logger = logging.getLogger(__name__)
 
 
 def gopen(

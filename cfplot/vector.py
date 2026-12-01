@@ -1,3 +1,4 @@
+import logging
 from copy import deepcopy
 
 import cartopy.crs as ccrs
@@ -24,6 +25,8 @@ from .rotated_runtime import _render_rotated_grid_axes
 from .state import plotvars
 from .utility import mapaxis
 from .validate import _check_data
+
+logger = logging.getLogger(__name__)
 
 
 def _mapaxis(min=None, max=None, type=None):

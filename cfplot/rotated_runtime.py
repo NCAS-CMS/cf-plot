@@ -7,6 +7,7 @@ and index-space grid line and axis label placement.
 
 from __future__ import annotations
 
+import logging
 from typing import Any
 
 import cartopy.crs as ccrs
@@ -18,6 +19,8 @@ from .colorbar import cbar
 from .layout_runtime import apply_axes, ensure_xy_viewport, set_plot_limits
 from .map_runtime import MapSet, _apply_map_features, _apply_map_title
 from .state import plotvars
+
+logger = logging.getLogger(__name__)
 
 
 def _rotated_vloc(

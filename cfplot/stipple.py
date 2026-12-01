@@ -1,3 +1,5 @@
+import logging
+
 import cartopy.crs as ccrs
 import cf
 import numpy as np
@@ -5,6 +7,8 @@ import numpy as np
 from . import utility
 from .state import plotvars
 from .validate import _check_data
+
+logger = logging.getLogger(__name__)
 
 
 def stipple(

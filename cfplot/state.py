@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import logging
 import os
 import sys
 from dataclasses import MISSING, dataclass, field
@@ -13,6 +14,8 @@ import matplotlib
 import matplotlib.pyplot as pyplot
 
 from .colour.colourmaps import cscale1
+
+logger = logging.getLogger(__name__)
 
 
 class pvars:

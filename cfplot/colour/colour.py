@@ -1,3 +1,4 @@
+import logging
 import subprocess
 from typing import Any
 
@@ -7,6 +8,8 @@ import numpy as np
 
 from .. import utility
 from ..state import plotvars
+
+logger = logging.getLogger(__name__)
 
 
 def get_colour_scale_map() -> list[str]:
@@ -348,8 +351,12 @@ def _process_color_scales():
             scales = ncl_small
             div = "=================== ====="
             chars = 20
-            logger.info("NCAR Command Language - small color maps (<50 colours)")
-            logger.info("------------------------------------------------------")
+            logger.info(
+                "NCAR Command Language - small color maps (<50 colours)"
+            )
+            logger.info(
+                "------------------------------------------------------"
+            )
             logger.info("")
             logger.info(div)
             logger.info("Name                Scale")
@@ -358,8 +365,12 @@ def _process_color_scales():
             scales = ncl_large
             div = "======================= ====="
             chars = 24
-            logger.info("NCAR Command Language - large colour maps (>50 colours)")
-            logger.info("-------------------------------------------------------")
+            logger.info(
+                "NCAR Command Language - large colour maps (>50 colours)"
+            )
+            logger.info(
+                "-------------------------------------------------------"
+            )
             logger.info("")
             logger.info(div)
             logger.info("Name                    Scale")

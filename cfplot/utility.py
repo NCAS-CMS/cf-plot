@@ -6,12 +6,15 @@ These are designed to be used by any plotting module.
 
 from __future__ import annotations
 
+import logging
 import os
 from copy import deepcopy
 from typing import Any
 
 import cartopy.util as cartopy_util
 import numpy as np
+
+logger = logging.getLogger(__name__)
 
 
 def to_float_or_none(value: Any) -> float | None:
@@ -448,7 +451,9 @@ def calculate_levels(
 
     if levels_step is None:
         if verbose:
-            logger.info("calculate_levels - generating automatic contour levels")
+            logger.info(
+                "calculate_levels - generating automatic contour levels"
+            )
 
         if level_spacing in ("outlier", "inspect"):
             hist = np.histogram(field, 100)[0]

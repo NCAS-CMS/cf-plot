@@ -41,9 +41,13 @@ __maintainer__ = "Sadie Bartholomew"
 __date__ = "2026-11-10"
 
 
+import logging
 from importlib.metadata import PackageNotFoundError
 from importlib.metadata import version as pkg_version
 from pathlib import Path
+
+# Initiate global logging
+logging.getLogger(__name__).addHandler(logging.NullHandler())
 
 
 def _version_from_pyproject():
