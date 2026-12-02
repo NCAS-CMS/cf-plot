@@ -101,7 +101,7 @@ def _apply_map_title(
             fontweight=title_fontweight,
         )
     else:
-        raise ValueError(f"Unable to produce title for projection {proj}")
+        raise ValueError(f"Unable to produce title for projection '{proj}'.")
 
     return mymap.text(
         xpt,

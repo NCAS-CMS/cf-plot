@@ -32,12 +32,11 @@ def _rotated_vloc(
     empty intersections do not raise during rotated projection plotting.
     """
     if any(val is None for val in [xvec, yvec, lons, lats]):
-        errstr = (
-            "\nvloc error\n"
-            "xvec, yvec, lons, lats all need to be passed to vloc to\n"
-            "generate a set of location points\n"
+        raise ValueError(
+            "Bad vloc input: "
+            "xvec, yvec, lons, lats all need to be passed to vloc to "
+            "generate a set of location points."
         )
-        raise ValueError(errstr)
 
     xvec = np.asarray(xvec, dtype=float).copy()
     yvec = np.asarray(yvec, dtype=float).copy()
