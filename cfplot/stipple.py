@@ -68,7 +68,7 @@ def stipple(
             "stipple supported at the present time\n"
             "Please raise a feature request if you see this error.\n"
         )
-        raise Warning(errstr)
+        raise ValueError(errstr)
 
     # Extract required data for contouring
     # If a cf-python field

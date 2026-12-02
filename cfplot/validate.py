@@ -69,7 +69,7 @@ def _check_data(field=None, x=None, y=None):
         if y is None:
             y = np.arange(np.shape(field)[0])
     if not args:
-        raise Warning(errstr)
+        raise ValueError(errstr)
 
     # Check input dimensions look okay.
     # All inputs 2D
@@ -115,7 +115,7 @@ def _check_data(field=None, x=None, y=None):
             "x=npts, y=npts, field=npts\n"
             "or x=[ypts, xpts], y=[ypts, xpts], field=[ypts, xpts]\n"
         )
-        raise Warning(errstr)
+        raise ValueError(errstr)
 
 
 def orca_check(x, verbose=False):

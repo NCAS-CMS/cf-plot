@@ -37,7 +37,7 @@ def _rotated_vloc(
             "xvec, yvec, lons, lats all need to be passed to vloc to\n"
             "generate a set of location points\n"
         )
-        raise Warning(errstr)
+        raise ValueError(errstr)
 
     xvec = np.asarray(xvec, dtype=float).copy()
     yvec = np.asarray(yvec, dtype=float).copy()

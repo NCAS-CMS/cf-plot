@@ -43,7 +43,7 @@ def resolve_colour_scale_file(scale: str) -> str:
         f"File {file_path} not found\n"
         f"Scale {scale} not found\n"
     )
-    raise Warning(errstr)
+    raise ValueError(errstr)
 
 
 def load_colour_scale_rgb(
@@ -1193,7 +1193,7 @@ def cf_data_assign(
                     errstr += f"{mydim},{sn},{f.construct(mydim).size}\n"
                 elif ln:
                     errstr += f"{mydim},{ln},{f.construct(mydim).size}\n"
-            raise Warning(errstr)
+            raise ValueError(errstr)
 
     lons = lats = height = time = None
     has_lons = has_lats = has_height = has_time = False
@@ -1235,7 +1235,7 @@ def cf_data_assign(
 
     if str(f.dtype) == "bool":
         logger.info(
-            "\n\n\n Warning - boolean data found - converting to integers\n\n\n"
+            "\n\n\n ValueError - boolean data found - converting to integers\n\n\n"
         )
         g = deepcopy(f)
         g.dtype = int
@@ -1407,7 +1407,7 @@ def cf_data_assign(
                     "\n\ncf_data_assign - cannot find data to return\n\n"
                     f"{f.constructs.domain_axis_identity(d)}\n\n"
                 )
-                raise Warning(errstr)
+                raise ValueError(errstr)
 
     # Derive colorbar title from field metadata
     if colorbar_title is None:
