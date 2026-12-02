@@ -129,13 +129,13 @@ def stream(
         ndims = np.squeeze(u.data).ndim
         if ndims != 2:
             errstr = (
-                "\n\ncfp.vect error need a 2 dimensional u field to make vectors\n"
-                f"received {ndims}"
+                "Stream: a two-dimensional u (eastward/zonal component) "
+                f"field is required to make streamlines. Got: '{ndims}' "
             )
             if ndims == 1:
-                errstr += " dimension\n\n"
+                errstr += "dimension."
             else:
-                errstr += " dimensions\n\n"
+                errstr += "dimensions."
             raise TypeError(errstr)
 
         (
@@ -155,7 +155,11 @@ def stream(
         )
         del xpole, ypole
     elif isinstance(u, cf.FieldList):
-        raise TypeError("Can't plot a field list")
+        raise TypeError(
+            "Stream: cannot plot a field list. Extract a single "
+            "field from it to plot (or try aggregating fields together "
+            "using cf.aggregate if they are expected to be aggregatable)."
+        )
     else:
         _check_data(u, x, y)
         u_data = deepcopy(u)
@@ -168,13 +172,13 @@ def stream(
         ndims = np.squeeze(v.data).ndim
         if ndims != 2:
             errstr = (
-                "\n\ncfp.vect error need a 2 dimensional v field to make vectors\n"
-                f"received {ndims}"
+                "Stream: a two-dimensional v (northward/meridional component) "
+                f"field is required to make streamlines. Got: '{ndims}' "
             )
             if ndims == 1:
-                errstr += " dimension\n\n"
+                errstr += "dimension."
             else:
-                errstr += " dimensions\n\n"
+                errstr += "dimensions."
             raise TypeError(errstr)
 
         (
@@ -194,7 +198,11 @@ def stream(
         )
         del v_x, v_y, xpole, ypole
     elif isinstance(v, cf.FieldList):
-        raise TypeError("Can't plot a field list")
+        raise TypeError(
+            "Stream: cannot plot a field list. Extract a single "
+            "field from it to plot (or try aggregating fields together "
+            "using cf.aggregate if they are expected to be aggregatable)."
+        )
     else:
         _check_data(v, x, y)
         v_data = deepcopy(v)
