@@ -238,7 +238,7 @@ class ContourData:
         # Validate array dimensions - support both 1D coordinates and 2D (e.g., ORCA grids)
         if field.ndim not in (1, 2, 3):
             raise ValueError(
-                f"Field must be 1D, 2D, or 3D, got shape {field.shape}"
+                f"Field must be 1D, 2D, or 3D: got shape {field.shape}."
             )
 
         return cls(
@@ -2662,7 +2662,7 @@ def con(f=None, x=None, y=None, **kwargs):
     # silently routing through legacy code.
     if not _can_use_new_xy_path(f=f, kwargs=kwargs):
         raise NotImplementedError(
-            "Contour case not implemented in refactored renderer yet"
+            "Contour case not implemented in refactored renderer yet."
         )
 
     animation = bool(kwargs.get("animation", False))
@@ -2688,5 +2688,5 @@ def con(f=None, x=None, y=None, **kwargs):
         return
 
     raise NotImplementedError(
-        "Contour case not implemented in refactored renderer yet"
+        "Contour case not implemented in refactored renderer yet."
     )

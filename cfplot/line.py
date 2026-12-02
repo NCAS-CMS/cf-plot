@@ -191,6 +191,8 @@ def lineplot(
     # Extract required data
     # If a cf-python field
     ##################
+
+    # TODO SLB this cf_field/f logic can be consolidated for clarity etc.
     cf_field = False
     if f is not None:
         if isinstance(f, cf.Field):
@@ -200,27 +202,30 @@ def lineplot(
             ndims = np.squeeze(f.data).ndim
             if ndims != 1:
                 errstr = (
-                    "\n\ncfp.lineplot error need a 1 dimensional field to "
-                    "make a line\n"
-                    f"received {np.squeeze(f.data).ndim} dimensions\n\n"
+                    "Lineplot: need a 1 dimensional field to "
+                    "make a line: "
+                    f"received {np.squeeze(f.data).ndim} dimensions."
                 )
                 raise TypeError(errstr)
 
             if x is not None:
                 if isinstance(x, cf.Field):
                     errstr = (
-                        "\n\ncfp.lineplot error - two or more cf-fields "
-                        "passed for plotting.\n"
+                        "Lineplot: two or more cf-fields passed for plotting. "
                         "To plot two cf-fields open a graphics plot with "
-                        "cfp.gopen(), \n"
+                        "cfp.gopen(), "
                         "plot the two fields separately with cfp.lineplot "
-                        "and then close\n"
-                        "the graphics plot with cfp.gclose()\n\n"
+                        "and then close "
+                        "the graphics plot with cfp.gclose()."
                     )
                     raise TypeError(errstr)
 
         elif isinstance(f, cf.FieldList):
-            errstr = "\n\ncfp.lineplot - cannot plot a field list\n\n"
+            errstr = (
+                "Lineplot: cannot plot a field list. Extract a single "
+                "field from it to plot (or try aggregating fields together "
+                "using cf.aggregate if they are expected to be aggregatable)."
+            )
             raise TypeError(errstr)
 
     plot_xlabel = ""
@@ -263,32 +268,32 @@ def lineplot(
 
         if has_count != 1:
             errstr = (
-                "\n lineplot error - passed field is not suitable "
-                "for plotting as a line\n"
+                "Lineplot: passed field is not suitable "
+                "for plotting as a line due to multiple dimension "
+                "coordinates with multiple values. Subspace or collapse "
+                "the field to ensure there is only one dimension coordinate "
+                "with over one value and then a lineplot can be made."
             )
             for mydim in list(f.dimension_coordinates()):
                 sn = getattr(f.construct(mydim), "standard_name", False)
                 ln = getattr(f.construct(mydim), "long_name", False)
                 if sn:
-                    errstr += f"{mydim},{sn},{f.construct(mydim).size}\n"
-                else:
-                    # TODO SLB: replace simple 'else, if' statements such as
-                    # this one, with many other examples in codebase, w/ 'elif'
-                    if ln:
-                        errstr += f"{mydim},{ln},{f.construct(mydim).size}\n"
-            raise Warning(errstr)
+                    errstr += f"{mydim}, {sn}, {f.construct(mydim).size}"
+                elif ln:
+                    errstr += f"{mydim}, {ln}, {f.construct(mydim).size}"
+            raise logger.warning(errstr)
     else:
         logger.debug("Lineplot: not a CF field, so using passed data.")
         errstr = ""
         if x is None or y is None:
-            errstr = "lineplot error- must define both x and y"
+            errstr = "Lineplot: must define both x and y."
         if f is not None:
             errstr += (
-                "lineplot error- must define just x and y to make "
-                "a lineplot"
+                "Lineplot: must define either f only, else both x and y, to "
+                "input the data to make a lineplot. Got a mixture."
             )
-        if errstr != "":
-            raise Warning(errstr)
+        if errstr != "":  # TODO SLB statement not req'd?
+            raise logger.warning(errstr)
 
     # Z on y-axis
     ztype = None
@@ -676,7 +681,7 @@ def lineplot(
     # Save or view plot
     ##################
     if auto_session:
-        logger.info("Saving or viewing plot.")
+        logger.debug("Lineplot: saving and/or viewing plot.")
 
     finalize_runtime_session(auto_session=auto_session, view=True)
 
@@ -686,7 +691,8 @@ def scatter(*args, **kwargs):
     """Docs line here overwritten: see below."""
     if "lines" in kwargs:
         raise ValueError(
-            "'lines' is not a valid keyword argument for cfp.scatter"
+            "Scatter: 'lines' is not a valid keyword argument for "
+            "cfp.scatter."
         )
 
     # Lineplot defaults to no markers but we want a marker set else with
