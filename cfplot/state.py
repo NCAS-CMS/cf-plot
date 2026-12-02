@@ -430,7 +430,7 @@ def setvars(**kwargs: Any) -> None:
     for set_var, set_value in kwargs.items():
         if set_var not in setvars_defaults:
             raise ValueError(
-                f"Unrecognised keyword argument for setvars: {set_var}"
+                f"Unrecognised keyword argument for setvars. Got: '{set_var}'."
             )
 
         setattr(plotvars, set_var, set_value)
