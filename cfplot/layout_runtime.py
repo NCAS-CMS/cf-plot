@@ -421,11 +421,11 @@ def gset(
 
     if bcount != 0 and bcount != 4:
         errstr = (
-            "gset error\n"
-            "xmin, xmax, ymin, ymax all need to be passed to gset\n"
-            "to set the plot limits\n"
+            "Bad gset inputs: "
+            "xmin, xmax, ymin, ymax all need to be passed to gset "
+            "to set the plot limits."
         )
-        raise Warning(errstr)
+        raise ValueError(errstr)
 
     plotvars.xmin = xmin
     plotvars.xmax = xmax
@@ -566,11 +566,9 @@ def _open_figure(
     elif orientation == "landscape":
         figshape = (figsize[0], figsize[1])
     else:
-        raise Warning(
-            "gopen error\n"
-            "orientation incorrectly set\n"
-            f"input value was {orientation}\n"
-            "Valid options are portrait or landscape\n"
+        raise ValueError(
+            "Bad gopen input: orientation incorrectly set. Valid options "
+            f"are 'portrait' or 'landscape', got: '{orientation}'."
         )
 
     plotvars.master_plot = plot.figure(figsize=figshape)
@@ -624,10 +622,9 @@ def _select_position(pos: int) -> None:
 
     max_pos = plotvars.rows * plotvars.columns
     if pos < 1 or pos > max_pos:
-        raise Warning(
-            "pos error - pos out of range:\n"
-            f" range = 1 - {max_pos}\n"
-            f" input pos was {pos}\n"
+        raise ValueError(
+            "Bad 'gpos' input: 'gpos' out of range: valid range is "
+            f"1 - {max_pos} inclusive. Got: '{pos}'."
         )
 
     user_pos = all(
