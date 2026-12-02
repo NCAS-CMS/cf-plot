@@ -38,12 +38,10 @@ def resolve_colour_scale_file(scale: str) -> str:
     if os.path.isfile(scale):
         return scale
 
-    errstr = (
-        "\ncscale error - colour scale not found:\n"
-        f"File {file_path} not found\n"
-        f"Scale {scale} not found\n"
+    raise ValueError(
+        "Bad cscale input: colour scale not found with file "
+        f"'{file_path}' and scale '{scale}'."
     )
-    raise ValueError(errstr)
 
 
 def load_colour_scale_rgb(
@@ -227,9 +225,10 @@ def gvals(
 
         # Return an error if no step found
         if step is None:
-            errstr = "\n\n cfp.gvals - no valid step values found \n\n"
-            errstr += "cfp.gvals(" + str(dmin1) + "," + str(dmax1) + ")\n\n"
-            raise ValueError(errstr)
+            raise ValueError(
+                "Bad gvals input: no valid step values found given "
+                f"dmin1 of '{dmin1}' and dmax1 of '{dmax1}'."
+            )
 
         # values  < 0.0
         vals = None
@@ -450,10 +449,9 @@ def calculate_levels(
     clevs: Any = []
 
     if levels_step is None:
-        if verbose:
-            logger.info(
-                "calculate_levels - generating automatic contour levels"
-            )
+        logger.info(
+            "Running calculate_levels to generate automatic contour levels."
+        )
 
         if level_spacing in ("outlier", "inspect"):
             hist = np.histogram(field, 100)[0]
@@ -478,9 +476,9 @@ def calculate_levels(
                 np.ma.min(dmin), np.ma.core.MaskedConstant
             ) or isinstance(np.ma.min(dmax), np.ma.core.MaskedConstant):
                 if verbose:
-                    logger.info(
-                        "calculate_levels warning - data is entirely masked; "
-                        "setting levels to 0 and 0.1"
+                    logger.warning(
+                        "For calculate_levels: data is entirely masked, so "
+                        "setting levels to 0.0 and 0.1."
                     )
                 dmin = 0.0
                 dmax = 0.1
@@ -529,10 +527,10 @@ def calculate_levels(
                 clevs = np.concatenate([-1.0 * clevs[::-1], [0.0], clevs])
 
     else:
-        if verbose:
-            logger.info(
-                "calculate_levels - using specified step to generate contour levels"
-            )
+        logger.info(
+            "For calculate_levels: using specified 'levels_step' to generate "
+            "contour levels."
+        )
 
         step = levels_step
         if isinstance(step, int):
@@ -1182,17 +1180,20 @@ def cf_data_assign(
     ):
         if ndim > 2 or ndim < 1:
             if ndim > 2:
-                errstr = "cf_data_assign error - data has too many dimensions"
+                errstr = "cf_data_assign: data has too many dimensions. "
             else:
-                errstr = "cf_data_assign error - data has too few dimensions"
-            errstr += "\n cf-plot requires one or two dimensional data\n"
+                errstr = "cf_data_assign: data has too few dimensions. "
+
+            errstr += "cf-plot requires one or two dimensional data. Got: "
             for mydim in list(f.dimension_coordinates()):
                 sn = getattr(f.construct(mydim), "standard_name", False)
                 ln = getattr(f.construct(mydim), "long_name", False)
+
                 if sn:
-                    errstr += f"{mydim},{sn},{f.construct(mydim).size}\n"
+                    errstr += f"{mydim}, {sn}, {f.construct(mydim).size}"
                 elif ln:
-                    errstr += f"{mydim},{ln},{f.construct(mydim).size}\n"
+                    errstr += f"{mydim}, {ln}, {f.construct(mydim).size}"
+
             raise ValueError(errstr)
 
     lons = lats = height = time = None
@@ -1209,34 +1210,32 @@ def cf_data_assign(
         if c.X:
             lons = np.squeeze(f.construct(mycoord).array)
             if verbose:
-                logger.info("lons -", lons)
+                logger.info("lons: ", lons)
             if np.size(lons) > 1:
                 has_lons = True
         if c.Y:
             lats = np.squeeze(f.construct(mycoord).array)
             if verbose:
-                logger.info("lats -", lats)
+                logger.info("lats: ", lats)
             if np.size(lats) > 1:
                 has_lats = True
         if c.Z:
             height = np.squeeze(f.construct(mycoord).array)
             if verbose:
-                logger.info("height -", height)
+                logger.info("height: ", height)
             if np.size(height) > 1:
                 has_height = True
         if c.T:
             time = np.squeeze(f.construct(mycoord).array)
             if verbose:
-                logger.info("time -", time)
+                logger.info("time: ", time)
             if np.size(time) > 1:
                 has_time = True
 
     field = np.squeeze(f.array)
 
     if str(f.dtype) == "bool":
-        logger.info(
-            "\n\n\n ValueError - boolean data found - converting to integers\n\n\n"
-        )
+        logger.warning("Boolean data found: converting to integers")
         g = deepcopy(f)
         g.dtype = int
         field = np.squeeze(g.array)
@@ -1402,12 +1401,11 @@ def cf_data_assign(
                         xunits_str = f"({xunits})" if xunits else ""
                         xlabel = cf_var_name(field=f, dim=mycoord) + xunits_str
                     count += 1
-            except ValueError:
-                errstr = (
-                    "\n\ncf_data_assign - cannot find data to return\n\n"
-                    f"{f.constructs.domain_axis_identity(d)}\n\n"
+            except ValueError:  # SLB TODO too large a try/except block
+                raise ValueError(
+                    "In cf_data_assign: cannot find data to return from "
+                    f"{f.constructs.domain_axis_identity(d)}."
                 )
-                raise ValueError(errstr)
 
     # Derive colorbar title from field metadata
     if colorbar_title is None:
@@ -1434,7 +1432,7 @@ def cf_data_assign(
 def add_cyclic(
     field: np.ndarray, lons: np.ndarray
 ) -> tuple[np.ndarray, np.ndarray]:
-    """Add a cyclic longitude column if the grid doesn't span the full 360°.
+    """Add a cyclic longitude column if the grid doesn't span full 360 degrees.
 
     Wraps cartopy_util.add_cyclic_point with float-rounding fallback for
     uneven longitude spacing due to numpy precision.
