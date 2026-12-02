@@ -187,6 +187,7 @@ def traj(
     Returns:
         None.
     """
+    # TODO SLB verbose arg set log level accordingly
     is_1d_data = False
     if f.ndim == 1:
         is_1d_data = True
@@ -195,15 +196,14 @@ def traj(
     if f.DSG or is_1d_data:  # registered as a DSG or if is 1D, assume is DSG
         is_dsg = True
 
-    if verbose:
-        logger.info("traj - making a trajectory plot")
+    logger.info("Trajectory: making a trajectory plot.")
 
     if isinstance(f, cf.FieldList):
-        errstr = (
-            "\n\ncfp.traj - cannot make a trajectory plot from a field list "
-            "- need to pass a field\n\n"
+        raise TypeError(
+            "Trajectory: cannot plot a field list. Extract a single "
+            "field from it to plot (or try aggregating fields together "
+            "using cf.aggregate if they are expected to be aggregatable)."
         )
-        raise TypeError(errstr)
 
     # Read in data
     # Find the auxiliary lons and lats if provided
@@ -220,14 +220,16 @@ def traj(
 
     data = f.array
 
-    # Raise an error if lons and lats not found in the input data
-    if not has_lons or not has_lats:
-        message = "\n\n\ntraj error\n"
-        if not has_lons:
-            message += "missing longitudes in the field auxiliary data\n"
-        if not has_lats:
-            message += "missing latitudes in the field auxiliary data\n"
-        message += "\n\n\n"
+    missing = []
+    if not has_lons:
+        missing.append("longitudes")
+    if not has_lats:
+        missing.append("latitudes")
+    if missing:
+        message = (
+            f"Trajectory: missing {' and '.join(missing)} "
+            "in the field auxiliary data."
+        )
         raise TypeError(message)
 
     if latmax is not None:
@@ -249,9 +251,7 @@ def traj(
     # Set plotting parameters
     continent_linestyle = plotvars.continent_linestyle or "-"
 
-    ##################
     # Open a new plot if necessary
-    ##################
     auto_session = ensure_runtime_session(pos=1)
 
     # Set up mapping
@@ -292,17 +292,15 @@ def traj(
         # Check levels are not None
         levs = plotvars.levels
         if plotvars.levels is not None:
-            if verbose:
-                logger.info(
-                    "traj - plotting different colour markers based on a "
-                    "user set of levels"
-                )
+            logger.info(
+                "Trajectory: plotting different colour markers based "
+                "on the set of levels input."
+            )
             levs = plotvars.levels
 
         else:
             # Automatic levels
-            if verbose:
-                logger.info("traj - generating automatic legend levels")
+            logger.info("Trajectory: generating automatic legend levels.")
             dmin = np.nanmin(data)
             dmax = np.nanmax(data)
             levs, mult = utility.gvals(dmin=dmin, dmax=dmax, mod=False)
@@ -323,9 +321,7 @@ def traj(
             cscale(plotvars.cs_user, ncols=np.size(levs) + 1)
             plotvars.cscale_flag = 1
 
-    ##################################
     # Line, symbol and vector plotting
-    ##################################
     for track in np.arange(ntracks):
         xpts = lons[track, :]
         ypts = lats[track, :]
@@ -412,8 +408,9 @@ def traj(
 
         # Plot vectors
         if vector:
-            if verbose and track == 0:
-                logger.info("plotting vectors")
+            if track == 0:
+                logger.info("Trajectory: plotting vectors")
+
             if zorder is None:
                 plot_zorder = 101
             else:
@@ -575,7 +572,5 @@ def traj(
             verbose=verbose,
         )
 
-    ##########
     # Save plot
-    ##########
     finalize_runtime_session(auto_session=auto_session, view=True)
