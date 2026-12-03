@@ -256,19 +256,17 @@ def vect(
     # Extract required data
     # If a cf-python field
     if isinstance(u, cf.Field):
-
         # Check data is 2D
         ndims = np.squeeze(u.data).ndim
         if ndims != 2:
             errstr = (
-                "\n\ncfp.vect error need a 2 dimensional u field to make "
-                "vectors\n"
-                f"received {np.squeeze(u.data).ndim}"
+                "Vector: a two-dimensional u (eastward/zonal component) "
+                f"field is required to make streamlines. Got: '{ndims}' "
             )
             if ndims == 1:
-                errstr += " dimension\n\n"
+                errstr += "dimension."
             else:
-                errstr += " dimensions\n\n"
+                errstr += "dimensions."
             raise TypeError(errstr)
 
         (
@@ -287,7 +285,11 @@ def vect(
             proj=("rotated" if rotated_vect else plotvars.proj),
         )
     elif isinstance(u, cf.FieldList):
-        raise TypeError("Can't plot a field list")
+        raise TypeError(
+            "Vector: cannot plot a field list (for 'u'). Extract a single "
+            "field from it to plot (or try aggregating fields together "
+            "using cf.aggregate if they are expected to be aggregatable)."
+        )
     else:
         # field=f #field data passed in as f
         _check_data(u, x, y)
@@ -298,19 +300,17 @@ def vect(
         ylabel = ""
 
     if isinstance(v, cf.Field):
-
         # Check data is 2D
         ndims = np.squeeze(v.data).ndim
         if ndims != 2:
             errstr = (
-                "\n\ncfp.vect error need a 2 dimensional v field to make "
-                "vectors\n"
-                "received {np.squeeze(v.data).ndim}"
+                "Vector: a two-dimensional v (northward/meridional component) "
+                f"field is required to make streamlines. Got: '{ndims}' "
             )
             if ndims == 1:
-                errstr += " dimension\n\n"
+                errstr += "dimension."
             else:
-                errstr += " dimensions\n\n"
+                errstr += "dimensions."
             raise TypeError(errstr)
 
         (
@@ -329,7 +329,11 @@ def vect(
             proj=("rotated" if rotated_vect else plotvars.proj),
         )
     elif isinstance(v, cf.FieldList):
-        raise TypeError("Can't plot a field list")
+        raise TypeError(
+            "Stream: cannot plot a field list (for 'v'). Extract a single "
+            "field from it to plot (or try aggregating fields together "
+            "using cf.aggregate if they are expected to be aggregatable)."
+        )
     else:
         # field=f #field data passed in as f
         _check_data(v, x, y)
@@ -676,9 +680,7 @@ def vect(
                     title2=title_dims2,
                 )
 
-    ######################################
     # Latitude or longitude vs height plot
-    ######################################
     if plotvars.plot_type == 2 or plotvars.plot_type == 3:
 
         user_gset = plotvars.user_gset
@@ -1048,9 +1050,7 @@ def vect(
                     title2=title_dims2,
                 )
 
-    ##########
     # Save plot
-    ##########
     finalize_runtime_session(
         auto_session=auto_session,
         reset_limits=True,

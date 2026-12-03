@@ -156,7 +156,7 @@ def stream(
         del xpole, ypole
     elif isinstance(u, cf.FieldList):
         raise TypeError(
-            "Stream: cannot plot a field list. Extract a single "
+            "Stream: cannot plot a field list (for 'u'). Extract a single "
             "field from it to plot (or try aggregating fields together "
             "using cf.aggregate if they are expected to be aggregatable)."
         )
@@ -199,7 +199,7 @@ def stream(
         del v_x, v_y, xpole, ypole
     elif isinstance(v, cf.FieldList):
         raise TypeError(
-            "Stream: cannot plot a field list. Extract a single "
+            "Stream: cannot plot a field list (for 'v'). Extract a single "
             "field from it to plot (or try aggregating fields together "
             "using cf.aggregate if they are expected to be aggregatable)."
         )
