@@ -632,8 +632,7 @@ def cbar(
             levs = np.array(plotvars.levels)
         else:
             if labels is None:
-                errstr = "\n\ncbar error - No levels or labels supplied \n\n"
-                raise TypeError(errstr)
+                raise TypeError("Bad 'cbar' input: no level labels supplied.")
             else:
                 levs = np.arange(len(labels))
 
