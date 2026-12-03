@@ -53,7 +53,7 @@ def lineplot(
     yaxis=True,
     titles=False,
     zorder=None,
-    verbose=None,  # deprecating
+    verbose=None,
 ):
     """Create a line (graph) plot with optional markers.
 
@@ -171,7 +171,6 @@ def lineplot(
     Returns:
         None.
     """
-    # TODO SLB deprecate verbose keyword in favour of log levels
     logger.info("Making a line plot.")
 
     # Catch deprecated keywords

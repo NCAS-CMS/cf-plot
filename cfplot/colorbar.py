@@ -33,8 +33,7 @@ def cbar(
     verbose=None,
 ):
     """The cf-plot interface to Matplotlib colorbar for contour rendering."""
-    if verbose:
-        logger.info("con - adding a colour bar")
+    logger.info("Adding a colour bar.")
 
     if fontsize is None:
         fontsize = plotvars.colorbar_fontsize

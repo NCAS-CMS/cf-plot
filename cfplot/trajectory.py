@@ -187,7 +187,6 @@ def traj(
     Returns:
         None.
     """
-    # TODO SLB verbose arg set log level accordingly
     is_1d_data = False
     if f.ndim == 1:
         is_1d_data = True
@@ -351,9 +350,9 @@ def traj(
             plot_markersize = 0.0
 
         if plot_linewidth > 0.0 or plot_markersize > 0.0:
-            if verbose and track == 0 and linewidth > 0.0:
+            if track == 0 and linewidth > 0.0:
                 logger.info("plotting lines")
-            if verbose and track == 0 and markersize > 0.0:
+            if track == 0 and markersize > 0.0:
                 logger.info("plotting markers")
 
             if legend_lines is False:

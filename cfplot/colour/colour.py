@@ -496,9 +496,7 @@ def cbar(
     | verbose = None
     |
     """
-
-    if verbose:
-        logger.info("con - adding a colour bar")
+    logger.info("Adding a colour bar.")
 
     if fontsize is None:
         fontsize = plotvars.colorbar_fontsize

@@ -475,11 +475,10 @@ def calculate_levels(
             if isinstance(
                 np.ma.min(dmin), np.ma.core.MaskedConstant
             ) or isinstance(np.ma.min(dmax), np.ma.core.MaskedConstant):
-                if verbose:
-                    logger.warning(
-                        "For calculate_levels: data is entirely masked, so "
-                        "setting levels to 0.0 and 0.1."
-                    )
+                logger.warning(
+                    "For calculate_levels: data is entirely masked, so "
+                    "setting levels to 0.0 and 0.1."
+                )
                 dmin = 0.0
                 dmax = 0.1
 
@@ -1209,26 +1208,22 @@ def cf_data_assign(
         c = f.coord(mycoord)
         if c.X:
             lons = np.squeeze(f.construct(mycoord).array)
-            if verbose:
-                logger.info("lons: ", lons)
+            logger.info("lons: ", lons)
             if np.size(lons) > 1:
                 has_lons = True
         if c.Y:
             lats = np.squeeze(f.construct(mycoord).array)
-            if verbose:
-                logger.info("lats: ", lats)
+            logger.info("lats: ", lats)
             if np.size(lats) > 1:
                 has_lats = True
         if c.Z:
             height = np.squeeze(f.construct(mycoord).array)
-            if verbose:
-                logger.info("height: ", height)
+            logger.info("height: ", height)
             if np.size(height) > 1:
                 has_height = True
         if c.T:
             time = np.squeeze(f.construct(mycoord).array)
-            if verbose:
-                logger.info("time: ", time)
+            logger.info("time: ", time)
             if np.size(time) > 1:
                 has_time = True
 
