@@ -55,11 +55,11 @@ def _check_data(field=None, x=None, y=None):
 
     # Input error trapping
     args = True
-    if np.size(field) == 1:
+    if np.size(field) == 1:  # TODO SLB all these np checks should be converted
         if field is None:
             errstr = (
-                "\ncon error - a field for contouring must be "
-                "passed with the f= flag\n"
+                "Bad 'con' input: a field for contouring must be "
+                "passed in with the 'f' keyword argument."
             )
             args = False
     if np.size(x) == 1:
@@ -106,16 +106,15 @@ def _check_data(field=None, x=None, y=None):
             args = False
 
     if args is False:
-        errstr = (
-            "\nInput arguments incorrectly shaped:\n"
-            f"x has shape:{np.shape(x)}\n"
-            f"y has shape:{np.shape(y)}\n"
-            f"field has shape{np.shape(field)}\n\n"
-            "Expected x=xpts, y=ypts, field=(ypts,xpts)\n"
-            "x=npts, y=npts, field=npts\n"
-            "or x=[ypts, xpts], y=[ypts, xpts], field=[ypts, xpts]\n"
+        raise ValueError(
+            "Input arguments incorrectly shaped. "
+            "Expected x=xpts, y=ypts, field=(ypts,xpts), "
+            "x=npts, y=npts, field=npts, "
+            "or x=[ypts, xpts], y=[ypts, xpts], field=[ypts, xpts]. "
+            f"Got: x shape {np.shape(x)}, "
+            f"y shape:{np.shape(y)}, "
+            f"field shape{np.shape(field)}. "
         )
-        raise ValueError(errstr)
 
 
 def orca_check(x, verbose=False):
@@ -149,19 +148,19 @@ def orca_check(x, verbose=False):
         and np.size(discont_mid_idx) == 1
         and np.size(discont_upper_idx) == 1
     ):
-        if verbose:
-            logger.info("orca_check - one discontinutity")
-            logger.info(discont_lower_idx, discont_mid_idx, discont_upper_idx)
+        logger.debug("For orca_check: one discontinutity.")
+        logger.info(discont_lower_idx, discont_mid_idx, discont_upper_idx)
+
         v1 = float(discont_lower_idx[0])
         v2 = float(discont_mid_idx[0])
         v3 = float(discont_upper_idx[0])
 
         spread = np.max(np.abs(np.diff([v1, v2, v3])))
 
-        if verbose:
-            logger.info(
-                f"orca_check spread is {np.max(np.abs(np.diff([v1, v2, v3])))}"
-            )
+        logger.debug(
+            "For orca_check: spread is "
+            f"{np.max(np.abs(np.diff([v1, v2, v3])))}."
+        )
 
         # Check for discontinuity spread of less than 20 places
         if spread <= 20:
