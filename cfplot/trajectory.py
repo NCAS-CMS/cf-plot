@@ -6,7 +6,8 @@ import cf
 import numpy as np
 
 from . import utility
-from .colour import cbar, cscale
+from .colorbar import cbar
+from .colour import cscale
 from .layout_runtime import (
     ensure_runtime_session,
     finalize_runtime_session,

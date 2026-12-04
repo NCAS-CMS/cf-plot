@@ -9,10 +9,12 @@ import numpy as np
 
 from .colour import get_colour_scale_map
 from .state import plotvars
+from .utility import _deprecated_keyword
 
 logger = logging.getLogger(__name__)
 
 
+@_deprecated_keyword("verbose", "3.7.0")
 def cbar(
     labels=None,
     orientation=None,
