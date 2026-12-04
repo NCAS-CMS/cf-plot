@@ -187,9 +187,7 @@ class ContourData:
             ylabel,
             xpole,
             ypole,
-        ) = utility.cf_data_assign(
-            f, colorbar_title, verbose=verbose, proj=proj
-        )
+        ) = utility.cf_data_assign(f, colorbar_title, proj=proj)
 
         if colorbar_title is not None:
             cbar_title = colorbar_title
@@ -1802,7 +1800,6 @@ def _render_with_new_xy(
         data = ContourData.from_cf_field(
             f=f,
             colorbar_title=kwargs.get("colorbar_title", None),
-            verbose=kwargs.get("verbose", None),
             proj=pv_map.proj,
         )
         # Implemented CF extraction targets include generic Cartesian (ptype 0),
@@ -1885,7 +1882,6 @@ def _render_with_new_xy(
             field=levels_field,
             level_spacing=kwargs.get("level_spacing", "linear"),
             levels_step=pv_scale.levels_step,
-            verbose=kwargs.get("verbose", None),
         )
     else:
         clevs = np.asarray(pv_scale.levels)

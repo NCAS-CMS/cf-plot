@@ -571,7 +571,6 @@ def traj(
             shrink=colorbar_shrink,
             anchor=colorbar_anchor,
             title=colorbar_title,
-            verbose=verbose,
         )
 
     # Save plot

@@ -563,7 +563,6 @@ def _render_ptype6_rotated_pole(
             thick=kwargs.get("colorbar_thick", None),
             levs=clevs,
             anchor=kwargs.get("colorbar_anchor", None),
-            verbose=kwargs.get("verbose", None),
         )
 
     title = kwargs.get("title", "") or ""
