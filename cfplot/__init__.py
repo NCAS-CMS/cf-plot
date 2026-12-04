@@ -19,7 +19,7 @@ from .colour import cscale
 from .contour import con, levs
 from .layout_runtime import axes, gclose, gfigure, gopen, gpos, gset
 from .line import lineplot, scatter
-from .map_runtime import mapset
+from .map_runtime import mapaxis, mapset
 from .rotated_runtime import rgaxes
 from .state import plotvars, reset_runtime_state, setvars
 from .stipple import stipple
@@ -94,9 +94,6 @@ def reset():
 
 
 __all__ = [
-    # Remove these internal functions for now: check is xcvon2 etc. need them
-    # pre release of v3.7.0. Note _gvals back to gvals since useful so expose
-    # "_mapaxis",  # Req'd for public API?
     "add_cyclic",
     "axes",
     "axes_plot",
@@ -119,6 +116,7 @@ __all__ = [
     "gvals",
     "levs",
     "lineplot",
+    "mapaxis",
     "mapset",
     "ndecs",
     "orca_check",
