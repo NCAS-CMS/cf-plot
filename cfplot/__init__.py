@@ -15,8 +15,9 @@ from .contour import con, levs
 from .layout_runtime import axes, gclose, gfigure, gopen, gpos, gset
 from .line import lineplot, scatter
 from .map_runtime import mapaxis, mapset
+from .reset import reset
 from .rotated_runtime import rgaxes
-from .state import _reset_runtime_state, plotvars, setvars
+from .state import plotvars, setvars
 from .stipple import stipple
 from .stream import stream
 from .trajectory import traj
@@ -121,14 +122,3 @@ __all__ = [
     "traj",
     "vect",
 ]
-
-
-# Global reset function, needs to go here but could create new module for it
-def reset():
-    """Reset plotting state to the default configuration."""
-    gset()
-    cscale()
-    levs()
-    mapset()
-    setvars()
-    _reset_runtime_state()
