@@ -434,6 +434,7 @@ def fix_floats(data: list) -> list:
     return data
 
 
+@_deprecated_keyword("verbose", "3.7.0")
 def calculate_levels(
     field: np.ndarray,
     level_spacing: str = "linear",
@@ -1161,6 +1162,7 @@ def find_z(field: Any) -> str | None:
     return myz
 
 
+@_deprecated_keyword("verbose", "3.7.0")
 def cf_data_assign(
     f: Any,
     colorbar_title: str | None = None,

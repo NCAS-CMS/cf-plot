@@ -58,6 +58,7 @@ from .state import (
     global_lines,
     plotvars,
 )
+from .utility import _deprecated_keyword
 
 logger = logging.getLogger(__name__)
 
@@ -2408,6 +2409,7 @@ def _render_with_new_xy(
     return True
 
 
+@_deprecated_keyword("verbose", "3.7.0")
 def con(f=None, x=None, y=None, **kwargs):
     """Create a contour, (block)fill, or combined contour-(block)fill plot.
 

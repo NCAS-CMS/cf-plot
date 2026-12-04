@@ -12,11 +12,12 @@ from .layout_runtime import (
 )
 from .map_runtime import _apply_dim_titles
 from .state import plotvars
-from .utility import mapaxis
+from .utility import _deprecated_keyword, mapaxis
 
 logger = logging.getLogger(__name__)
 
 
+@_deprecated_keyword("verbose", "3.7.0")
 def lineplot(
     f=None,
     x=None,

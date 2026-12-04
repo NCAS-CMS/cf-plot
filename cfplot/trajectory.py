@@ -20,6 +20,7 @@ from .map_runtime import (
     _ensure_map_axes,
 )
 from .state import plotvars
+from .utility import _deprecated_keyword
 
 logger = logging.getLogger(__name__)
 
@@ -47,6 +48,7 @@ def _trajectory_segments(x, y):
         yield start, stop, x_data[start:stop], y_data[start:stop]
 
 
+@_deprecated_keyword("verbose", "3.7.0")
 def traj(
     f=None,
     title=None,
