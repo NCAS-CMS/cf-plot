@@ -16,7 +16,8 @@ from typing import Any
 import matplotlib
 import matplotlib.pyplot as plot
 
-from .state import plotvars, reset_runtime_state
+from .map_runtime import _apply_map_axes
+from .state import _reset_runtime_state, plotvars
 
 logger = logging.getLogger(__name__)
 
@@ -202,7 +203,7 @@ def gclose(view: bool = True) -> None:
         elif not view:
             plot.close(figure)
 
-    reset_runtime_state()
+    _reset_runtime_state()
 
 
 @contextmanager
@@ -474,8 +475,6 @@ def apply_axes(
 ) -> None:
     """Apply axis labels/ticks through legacy axes handlers."""
     if plot_type == 1:
-        from .map_runtime import _apply_map_axes
-
         _apply_map_axes(
             xticks=xticks,
             yticks=yticks,

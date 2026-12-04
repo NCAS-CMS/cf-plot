@@ -4,11 +4,6 @@ cf-plot: code-light plotting for earth science and aligned research
 Documentation is hosted and found at: https://ncas-cms.github.io/cf-plot/
 """
 
-__author__ = "Andy Heaps, Sadie Bartholomew, Bryan Lawrence"
-__maintainer__ = "Sadie Bartholomew"
-__date__ = "2026-11-10"
-
-
 import logging
 from importlib.metadata import PackageNotFoundError
 from importlib.metadata import version as pkg_version
@@ -21,7 +16,7 @@ from .layout_runtime import axes, gclose, gfigure, gopen, gpos, gset
 from .line import lineplot, scatter
 from .map_runtime import mapaxis, mapset
 from .rotated_runtime import rgaxes
-from .state import plotvars, reset_runtime_state, setvars
+from .state import _reset_runtime_state, plotvars, setvars
 from .stipple import stipple
 from .stream import stream
 from .trajectory import traj
@@ -80,17 +75,10 @@ def _resolve_version():
         return "0+unknown"
 
 
+__author__ = "Andy Heaps, Sadie Bartholomew, Bryan Lawrence"
+__maintainer__ = "Sadie Bartholomew"
+__date__ = "2026-11-10"
 __version__ = _resolve_version()
-
-
-def reset():
-    """Reset plotting state to the default configuration."""
-    gset()
-    cscale()
-    levs()
-    mapset()
-    setvars()
-    reset_runtime_state()
 
 
 __all__ = [
@@ -133,3 +121,14 @@ __all__ = [
     "traj",
     "vect",
 ]
+
+
+# Global reset function, needs to go here but could create new module for it
+def reset():
+    """Reset plotting state to the default configuration."""
+    gset()
+    cscale()
+    levs()
+    mapset()
+    setvars()
+    _reset_runtime_state()

@@ -12,7 +12,6 @@ from typing import Any
 import cartopy.crs as ccrs
 import numpy as np
 
-from . import utility
 from .state import plotvars
 from .utility import mapaxis
 
@@ -836,14 +835,14 @@ def _apply_map_axes(
         yticklen = (plotvars.latmax - plotvars.latmin) * 0.014
 
         if lon_ticks is None:
-            lon_ticks, lon_labels = utility.mapaxis(
+            lon_ticks, lon_labels = mapaxis(
                 min_val=plotvars.lonmin,
                 max_val=plotvars.lonmax,
                 axis_type=1,
                 degsym=bool(plotvars.degsym),
             )
         if lat_ticks is None:
-            lat_ticks, lat_labels = utility.mapaxis(
+            lat_ticks, lat_labels = mapaxis(
                 min_val=plotvars.latmin,
                 max_val=plotvars.latmax,
                 axis_type=2,
@@ -1021,7 +1020,7 @@ def _apply_map_axes(
 
         if axes and xaxis:
             if xticks is None:
-                map_xticks, map_xticklabels = utility.mapaxis(
+                map_xticks, map_xticklabels = mapaxis(
                     min_val=plotvars.lonmin,
                     max_val=plotvars.lonmax,
                     axis_type=1,
@@ -1064,7 +1063,7 @@ def _apply_map_axes(
 
         if axes and yaxis:
             if yticks is None:
-                map_yticks, map_yticklabels = utility.mapaxis(
+                map_yticks, map_yticklabels = mapaxis(
                     min_val=plotvars.latmin,
                     max_val=plotvars.latmax,
                     axis_type=2,

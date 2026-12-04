@@ -244,7 +244,7 @@ class pvars:
         return "\n".join(out)
 
 
-def reset_runtime_state() -> None:
+def _reset_runtime_state() -> None:
     """Reset shared plotting runtime state back to defaults."""
     plotvars.master_plot = None
     plotvars.plot = None
