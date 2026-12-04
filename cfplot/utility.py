@@ -6,8 +6,10 @@ These are designed to be used by any plotting module.
 
 from __future__ import annotations
 
+import functools
 import logging
 import os
+import warnings
 from copy import deepcopy
 from typing import Any
 
@@ -15,6 +17,27 @@ import cartopy.util as cartopy_util
 import numpy as np
 
 logger = logging.getLogger(__name__)
+
+
+def _deprecated_keyword(keyword, version):
+    """Deprecate a keyword argument and report the version of deprecation."""
+
+    def decorator(func):
+        @functools.wraps(func)
+        def wrapper(*args, **kwargs):
+            if keyword in kwargs:
+                warnings.warn(
+                    f"The {keyword!r} keyword argument was deprecated "
+                    f"in version {version}.",
+                    DeprecationWarning,
+                    stacklevel=2,
+                )
+
+            return func(*args, **kwargs)
+
+        return wrapper
+
+    return decorator
 
 
 def to_float_or_none(value: Any) -> float | None:
