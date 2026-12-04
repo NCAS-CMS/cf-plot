@@ -23,6 +23,40 @@ from .state import plotvars
 logger = logging.getLogger(__name__)
 
 
+def rgaxes(
+    *,
+    xpole=None,
+    ypole=None,
+    xvec=None,
+    yvec=None,
+    xticks=None,
+    xticklabels=None,
+    yticks=None,
+    yticklabels=None,
+    axes=True,
+    xaxis=True,
+    yaxis=True,
+    xlabel=None,
+    ylabel=None,
+):
+    """Label rotated grid plots."""
+    return _render_rotated_grid_axes(
+        xpole=xpole,
+        ypole=ypole,
+        xvec=xvec,
+        yvec=yvec,
+        xticks=xticks,
+        xticklabels=xticklabels,
+        yticks=yticks,
+        yticklabels=yticklabels,
+        axes=axes,
+        xaxis=xaxis,
+        yaxis=yaxis,
+        xlabel=xlabel,
+        ylabel=ylabel,
+    )
+
+
 def _rotated_vloc(
     *, lons: np.ndarray, lats: np.ndarray, xvec: np.ndarray, yvec: np.ndarray
 ) -> tuple[np.ndarray, np.ndarray]:

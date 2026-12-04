@@ -19,23 +19,14 @@ from .map_runtime import (
     _apply_map_axes_with_toggles,
     _apply_map_features,
     _ensure_map_axes,
+    _mapaxis,
     mapset,
 )
 from .rotated_runtime import _render_rotated_grid_axes
 from .state import plotvars
-from .utility import mapaxis
 from .validate import _check_data
 
 logger = logging.getLogger(__name__)
-
-
-def _mapaxis(min=None, max=None, type=None):
-    return mapaxis(
-        min_val=min,
-        max_val=max,
-        axis_type=type,
-        degsym=bool(plotvars.degsym),
-    )
 
 
 def axes_plot(

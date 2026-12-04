@@ -14,8 +14,19 @@ import numpy as np
 
 from . import utility
 from .state import plotvars
+from .utility import mapaxis
 
 logger = logging.getLogger(__name__)
+
+
+def _mapaxis(min=None, max=None, type=None):
+    """Work out a sensible set of lon-lat tick marks and labels."""
+    return mapaxis(
+        min_val=min,
+        max_val=max,
+        axis_type=type,
+        degsym=bool(plotvars.degsym),
+    )
 
 
 def _apply_map_title(
