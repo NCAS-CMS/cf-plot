@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import logging
 import os
 import sys
 from dataclasses import MISSING, dataclass, field
@@ -13,6 +14,8 @@ import matplotlib
 import matplotlib.pyplot as pyplot
 
 from .colour.colourmaps import cscale1
+
+logger = logging.getLogger(__name__)
 
 
 class pvars:
@@ -241,7 +244,7 @@ class pvars:
         return "\n".join(out)
 
 
-def reset_runtime_state() -> None:
+def _reset_runtime_state() -> None:
     """Reset shared plotting runtime state back to defaults."""
     plotvars.master_plot = None
     plotvars.plot = None
@@ -427,7 +430,7 @@ def setvars(**kwargs: Any) -> None:
     for set_var, set_value in kwargs.items():
         if set_var not in setvars_defaults:
             raise ValueError(
-                f"Unrecognised keyword argument for setvars: {set_var}"
+                f"Unrecognised keyword argument for setvars. Got: '{set_var}'."
             )
 
         setattr(plotvars, set_var, set_value)

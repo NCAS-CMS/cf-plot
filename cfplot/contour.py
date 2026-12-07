@@ -58,6 +58,7 @@ from .state import (
     global_lines,
     plotvars,
 )
+from .utility import _deprecated_keyword
 
 logger = logging.getLogger(__name__)
 
@@ -186,9 +187,7 @@ class ContourData:
             ylabel,
             xpole,
             ypole,
-        ) = utility.cf_data_assign(
-            f, colorbar_title, verbose=verbose, proj=proj
-        )
+        ) = utility.cf_data_assign(f, colorbar_title, proj=proj)
 
         if colorbar_title is not None:
             cbar_title = colorbar_title
@@ -238,7 +237,7 @@ class ContourData:
         # Validate array dimensions - support both 1D coordinates and 2D (e.g., ORCA grids)
         if field.ndim not in (1, 2, 3):
             raise ValueError(
-                f"Field must be 1D, 2D, or 3D, got shape {field.shape}"
+                f"Field must be 1D, 2D, or 3D: got shape {field.shape}."
             )
 
         return cls(
@@ -1030,9 +1029,9 @@ def levs(min=None, max=None, step=None, manual=None, extend="both"):
     runtime = plotvars.runtime
 
     if all(val is not None for val in [min, max]) and step is None:
-        print(
-            "\ncfp.levs error: when the min and max are specified "
-            "a step also needs to be specified\n"
+        logger.info(
+            "Error for cfp.levs: when the 'min' and 'max' are specified "
+            "a 'step' also needs to be provided."
         )
         return
 
@@ -1197,7 +1196,7 @@ def _safe_animation_callback(callback: Any, payload: dict[str, Any]) -> None:
     try:
         callback(payload)
     except Exception:
-        logger.exception("animation callback failed")
+        logger.exception("Animation callback failed.")
 
 
 def _infer_animation_total_frames(
@@ -1801,7 +1800,6 @@ def _render_with_new_xy(
         data = ContourData.from_cf_field(
             f=f,
             colorbar_title=kwargs.get("colorbar_title", None),
-            verbose=kwargs.get("verbose", None),
             proj=pv_map.proj,
         )
         # Implemented CF extraction targets include generic Cartesian (ptype 0),
@@ -1884,7 +1882,6 @@ def _render_with_new_xy(
             field=levels_field,
             level_spacing=kwargs.get("level_spacing", "linear"),
             levels_step=pv_scale.levels_step,
-            verbose=kwargs.get("verbose", None),
         )
     else:
         clevs = np.asarray(pv_scale.levels)
@@ -2408,6 +2405,7 @@ def _render_with_new_xy(
     return True
 
 
+@_deprecated_keyword("verbose", "3.7.0")
 def con(f=None, x=None, y=None, **kwargs):
     """Create a contour, (block)fill, or combined contour-(block)fill plot.
 
@@ -2532,9 +2530,6 @@ def con(f=None, x=None, y=None, **kwargs):
             per-frame titles. Available fields are ``{title}``, ``{frame}``
             and ``{axis}``.
 
-        verbose: Set to ``1`` to display a verbose listing of the operations
-            performed by ``con``.
-
         axes: If ``True``, plot the x- and y-axes.
         swap_axes: If ``True``, swap the plotted axes. Only valid for
             x, y, z versus t plots.
@@ -2635,6 +2630,12 @@ def con(f=None, x=None, y=None, **kwargs):
                * - ``'inspect'``
                  - Inspect contour levels
 
+        Deprecated arguments:
+            verbose: Deprecated since version 3.7.0. Use logging
+                configuration via ``cfp.log_level()`` instead.
+                Previously, set to ``1`` to display a verbose listing
+                of the operations performed by ``con``.
+
     Returns:
         None.
     """
@@ -2662,7 +2663,7 @@ def con(f=None, x=None, y=None, **kwargs):
     # silently routing through legacy code.
     if not _can_use_new_xy_path(f=f, kwargs=kwargs):
         raise NotImplementedError(
-            "Contour case not implemented in refactored renderer yet"
+            "Contour case not implemented in refactored renderer yet."
         )
 
     animation = bool(kwargs.get("animation", False))
@@ -2688,5 +2689,5 @@ def con(f=None, x=None, y=None, **kwargs):
         return
 
     raise NotImplementedError(
-        "Contour case not implemented in refactored renderer yet"
+        "Contour case not implemented in refactored renderer yet."
     )

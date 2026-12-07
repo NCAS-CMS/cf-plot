@@ -1,3 +1,5 @@
+import logging
+
 import cartopy.crs as ccrs
 import cf
 import numpy as np
@@ -5,6 +7,8 @@ import numpy as np
 from . import utility
 from .state import plotvars
 from .validate import _check_data
+
+logger = logging.getLogger(__name__)
 
 
 def stipple(
@@ -60,11 +64,13 @@ def stipple(
 
     if plotvars.plot_type not in [1, 2, 3]:
         errstr = (
-            "\n stipple error - only X-Y, X-Z and Y-Z \n"
-            "stipple supported at the present time\n"
-            "Please raise a feature request if you see this error.\n"
+            "Cannot make stipple plot: only X-Y, X-Z and Y-Z "
+            "stippling supported at present. (If you would like "
+            "further stippling support please raise a feature request "
+            "via the cf-plot Issue Tracker at: "
+            "https://github.com/NCAS-CMS/cf-plot/issues.)"
         )
-        raise Warning(errstr)
+        raise ValueError(errstr)
 
     # Extract required data for contouring
     # If a cf-python field
@@ -82,7 +88,11 @@ def stipple(
             ypole,
         ) = utility.cf_data_assign(f, colorbar_title, proj=plotvars.proj)
     elif isinstance(f, cf.FieldList):
-        raise TypeError("Can't plot a field list")
+        raise TypeError(
+            "Stipple: cannot plot a field list. Extract a single "
+            "field from it to plot (or try aggregating fields together "
+            "using cf.aggregate if they are expected to be aggregatable)."
+        )
     else:
         field = f  # field data passed in as f
         _check_data(field, x, y)

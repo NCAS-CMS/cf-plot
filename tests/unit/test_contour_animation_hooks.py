@@ -189,5 +189,5 @@ def test_callback_exceptions_are_logged_and_frame_index_advances(
             kwargs={"animation_axis": "auto"},
         )
 
-    assert "animation callback failed" in caplog.text
+    assert "Animation callback failed." in caplog.text
     assert runtime._animation_frame_index == 1

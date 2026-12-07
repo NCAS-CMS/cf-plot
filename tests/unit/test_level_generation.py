@@ -110,16 +110,16 @@ class TestLevsFunction:
 
 
 class TestGvalsFunction:
-    """Tests for cfp._gvals() automatic contour level generation."""
+    """Tests for cfp.gvals() automatic contour level generation."""
 
     def test_gvals_temperature_range(self):
-        """Test _gvals with temperature-like range."""
+        """Test gvals with temperature-like range."""
         expected = np.array(
             [281, 282, 283, 284, 285, 286, 287, 288, 289, 290, 291, 292, 293]
         )
         expected_mult = 0
 
-        vals, mult = cfp._gvals(
+        vals, mult = cfp.gvals(
             dmin=280.50619506835938, dmax=293.48431396484375
         )
 
@@ -128,7 +128,7 @@ class TestGvalsFunction:
         assert mult == expected_mult
 
     def test_gvals_decimal_range(self):
-        """Test _gvals with small decimal range."""
+        """Test gvals with small decimal range."""
         expected = np.array(
             [
                 0.36,
@@ -151,14 +151,14 @@ class TestGvalsFunction:
         )
         expected_mult = 0
 
-        vals, mult = cfp._gvals(dmin=0.356, dmax=0.675)
+        vals, mult = cfp.gvals(dmin=0.356, dmax=0.675)
 
         assert np.size(expected) == np.size(vals)
         assert np.allclose(expected, vals, atol=1e-6)
         assert mult == expected_mult
 
     def test_gvals_symmetric_range(self):
-        """Test _gvals with symmetric around zero."""
+        """Test gvals with symmetric around zero."""
         expected = np.array(
             [
                 -45,
@@ -185,14 +185,14 @@ class TestGvalsFunction:
         )
         expected_mult = 0
 
-        vals, mult = cfp._gvals(dmin=-49.510975, dmax=53.206604)
+        vals, mult = cfp.gvals(dmin=-49.510975, dmax=53.206604)
 
         assert np.size(expected) == np.size(vals)
         assert np.allclose(expected, vals, atol=1e-6)
         assert mult == expected_mult
 
     def test_gvals_pressure_range(self):
-        """Test _gvals with large pressure range."""
+        """Test gvals with large pressure range."""
         expected = np.array(
             [
                 47000,
@@ -217,14 +217,14 @@ class TestGvalsFunction:
         )
         expected_mult = 0
 
-        vals, mult = cfp._gvals(dmin=46956, dmax=64538)
+        vals, mult = cfp.gvals(dmin=46956, dmax=64538)
 
         assert np.size(expected) == np.size(vals)
         assert np.allclose(expected, vals, atol=1e-6)
         assert mult == expected_mult
 
     def test_gvals_small_decimal(self):
-        """Test _gvals with small decimal range."""
+        """Test gvals with small decimal range."""
         expected = np.array(
             [
                 -1.0,
@@ -243,7 +243,7 @@ class TestGvalsFunction:
         )
         expected_mult = 0
 
-        vals, mult = cfp._gvals(dmin=-1.0, dmax=0.1)
+        vals, mult = cfp.gvals(dmin=-1.0, dmax=0.1)
 
         assert np.size(expected) == np.size(vals)
         assert np.allclose(expected, vals, atol=1e-6)

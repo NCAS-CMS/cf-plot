@@ -6,6 +6,7 @@ contour path so it does not depend on cfplot.py internals.
 
 from __future__ import annotations
 
+import logging
 from copy import deepcopy
 
 import cartopy.crs as ccrs
@@ -19,6 +20,8 @@ from matplotlib.collections import PolyCollection
 from . import utility
 from .colour import get_colour_scale_map
 from .state import plotvars
+
+logger = logging.getLogger(__name__)
 
 
 def _bfill(

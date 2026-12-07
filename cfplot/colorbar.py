@@ -2,13 +2,19 @@
 
 from __future__ import annotations
 
+import logging
+
 import matplotlib
 import numpy as np
 
 from .colour import get_colour_scale_map
 from .state import plotvars
+from .utility import _deprecated_keyword
+
+logger = logging.getLogger(__name__)
 
 
+@_deprecated_keyword("verbose", "3.7.0")
 def cbar(
     labels=None,
     orientation=None,
@@ -29,8 +35,7 @@ def cbar(
     verbose=None,
 ):
     """The cf-plot interface to Matplotlib colorbar for contour rendering."""
-    if verbose:
-        print("con - adding a colour bar")
+    logger.info("Adding a colour bar.")
 
     if fontsize is None:
         fontsize = plotvars.colorbar_fontsize

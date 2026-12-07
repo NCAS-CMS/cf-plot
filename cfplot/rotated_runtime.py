@@ -7,6 +7,7 @@ and index-space grid line and axis label placement.
 
 from __future__ import annotations
 
+import logging
 from typing import Any
 
 import cartopy.crs as ccrs
@@ -19,6 +20,42 @@ from .layout_runtime import apply_axes, ensure_xy_viewport, set_plot_limits
 from .map_runtime import MapSet, _apply_map_features, _apply_map_title
 from .state import plotvars
 
+logger = logging.getLogger(__name__)
+
+
+def rgaxes(
+    *,
+    xpole=None,
+    ypole=None,
+    xvec=None,
+    yvec=None,
+    xticks=None,
+    xticklabels=None,
+    yticks=None,
+    yticklabels=None,
+    axes=True,
+    xaxis=True,
+    yaxis=True,
+    xlabel=None,
+    ylabel=None,
+):
+    """Label rotated grid plots."""
+    return _render_rotated_grid_axes(
+        xpole=xpole,
+        ypole=ypole,
+        xvec=xvec,
+        yvec=yvec,
+        xticks=xticks,
+        xticklabels=xticklabels,
+        yticks=yticks,
+        yticklabels=yticklabels,
+        axes=axes,
+        xaxis=xaxis,
+        yaxis=yaxis,
+        xlabel=xlabel,
+        ylabel=ylabel,
+    )
+
 
 def _rotated_vloc(
     *, lons: np.ndarray, lats: np.ndarray, xvec: np.ndarray, yvec: np.ndarray
@@ -29,12 +66,11 @@ def _rotated_vloc(
     empty intersections do not raise during rotated projection plotting.
     """
     if any(val is None for val in [xvec, yvec, lons, lats]):
-        errstr = (
-            "\nvloc error\n"
-            "xvec, yvec, lons, lats all need to be passed to vloc to\n"
-            "generate a set of location points\n"
+        raise ValueError(
+            "Bad vloc input: "
+            "xvec, yvec, lons, lats all need to be passed to vloc to "
+            "generate a set of location points."
         )
-        raise Warning(errstr)
 
     xvec = np.asarray(xvec, dtype=float).copy()
     yvec = np.asarray(yvec, dtype=float).copy()
@@ -527,7 +563,6 @@ def _render_ptype6_rotated_pole(
             thick=kwargs.get("colorbar_thick", None),
             levs=clevs,
             anchor=kwargs.get("colorbar_anchor", None),
-            verbose=kwargs.get("verbose", None),
         )
 
     title = kwargs.get("title", "") or ""

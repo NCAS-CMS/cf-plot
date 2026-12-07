@@ -6,12 +6,111 @@ These are designed to be used by any plotting module.
 
 from __future__ import annotations
 
+import functools
+import logging
 import os
+import warnings
 from copy import deepcopy
 from typing import Any
 
 import cartopy.util as cartopy_util
 import numpy as np
+
+logger = logging.getLogger(__name__)
+
+
+def log_level(level=None, dependencies=False):
+    """Get or set the logging level for cf-plot.
+
+    :Parameters:
+        level: `int` or `str`, optional
+            The logging level to set. Accepts an integer (e.g. 10 for
+            DEBUG or 20 for INFO), a logging level constant (e.g.
+            `logging.DEBUG` or `logging.INFO`), or a string level name
+            (e.g. "DEBUG" or "INFO"). If None, return the current
+            logging level without changing it.
+
+        dependencies: `bool`, optional
+            If True, also set the logging level for selected
+            dependencies, namely cf-python. Defaults to False.
+            cf-plot and cf-python use different logging levels,
+            which are mapped as follows:
+
+            * `DEBUG` -> `DEBUG`;
+            * `INFO` -> `INFO`;
+            * `WARNING` -> `WARNING`;
+            * `ERROR` -> `WARNING`;
+            * `CRITICAL` -> `WARNING`.
+
+            cf-plot does not distinguish between `WARNING`, `ERROR`,
+            and `CRITICAL` logging levels. Errors are generally
+            communicated through Python exceptions rather than
+            differentiated logging levels (in both libraries).
+
+            cf-python additionally supports `DETAIL` and `DISABLE`
+            levels, which are not available through this function.
+
+    :Returns:
+        `str`
+            The previous effective logging level for cf-plot.
+    """
+    logger = logging.getLogger("cfplot")
+    current_level = logging.getLevelName(logger.getEffectiveLevel())
+
+    if level is None:
+        return current_level
+
+    # Map Python logging levels to cf-python logging levels
+    if dependencies:
+        import cf
+
+        cf_levels = {
+            logging.DEBUG: "DEBUG",
+            logging.INFO: "INFO",
+            logging.WARNING: "WARNING",
+            logging.ERROR: "WARNING",
+            logging.CRITICAL: "WARNING",
+        }
+
+        if isinstance(level, str):
+            python_level = logging.getLevelName(level.upper())
+        else:
+            python_level = level
+
+        try:
+            cf_level = cf_levels[python_level]
+        except (KeyError, TypeError):
+            raise ValueError(
+                f"Logging level {level!r} cannot be mapped to "
+                "a cf-python logging level."
+            )
+
+        cf.log_level(cf_level)
+
+    logger.setLevel(level)
+
+    return current_level
+
+
+def _deprecated_keyword(keyword, version):
+    """Deprecate a keyword argument and report the version of deprecation."""
+
+    def decorator(func):
+        @functools.wraps(func)
+        def wrapper(*args, **kwargs):
+            if keyword in kwargs:
+                warnings.warn(
+                    f"The {keyword!r} keyword argument was deprecated "
+                    f"in version {version}.",
+                    DeprecationWarning,
+                    stacklevel=2,
+                )
+
+            return func(*args, **kwargs)
+
+        return wrapper
+
+    return decorator
 
 
 def to_float_or_none(value: Any) -> float | None:
@@ -35,12 +134,10 @@ def resolve_colour_scale_file(scale: str) -> str:
     if os.path.isfile(scale):
         return scale
 
-    errstr = (
-        "\ncscale error - colour scale not found:\n"
-        f"File {file_path} not found\n"
-        f"Scale {scale} not found\n"
+    raise ValueError(
+        "Bad cscale input: colour scale not found with file "
+        f"'{file_path}' and scale '{scale}'."
     )
-    raise Warning(errstr)
 
 
 def load_colour_scale_rgb(
@@ -224,9 +321,10 @@ def gvals(
 
         # Return an error if no step found
         if step is None:
-            errstr = "\n\n cfp.gvals - no valid step values found \n\n"
-            errstr += "cfp.gvals(" + str(dmin1) + "," + str(dmax1) + ")\n\n"
-            raise ValueError(errstr)
+            raise ValueError(
+                "Bad gvals input: no valid step values found given "
+                f"dmin1 of '{dmin1}' and dmax1 of '{dmax1}'."
+            )
 
         # values  < 0.0
         vals = None
@@ -409,6 +507,7 @@ def fix_floats(data: list) -> list:
     return data
 
 
+@_deprecated_keyword("verbose", "3.7.0")
 def calculate_levels(
     field: np.ndarray,
     level_spacing: str = "linear",
@@ -417,25 +516,22 @@ def calculate_levels(
 ) -> tuple[np.ndarray, int, float]:
     """Calculate contour levels automatically from field data.
 
-    Parameters
-    ----------
-    field : ndarray
-        The data field to generate levels for.
-    level_spacing : str
-        One of 'linear', 'outlier', 'inspect', 'log', 'loglike'.
-    levels_step : scalar or None
-        If given, generate levels with this step size instead of auto.
-    verbose : bool or None
-        If True, print diagnostic messages.
+    Args:
+        field: The data field to generate levels for.
+        level_spacing: Contour level spacing. Options are ``'linear'``,
+            ``'outlier'``, ``'inspect'``, ``'log'``, and ``'loglike'``.
+        levels_step: If given, generate levels with this step size instead
+            of determining them automatically.
 
-    Returns
-    -------
-    clevs : ndarray
-        Array of contour levels.
-    mult : int
-        Multiplier exponent applied (10 ** mult).
-    fmult : float
-        Inverse multiplier (10 ** -mult).
+    Returns:
+        clevs (ndarray): Array of contour levels.
+        mult (int): Multiplier exponent applied (10 ** mult).
+        fmult (float): Inverse multiplier (10 ** -mult).
+
+    Deprecated arguments:
+        verbose: Deprecated since version 3.7.0. Use logging configuration
+            via ``cfp.log_level()`` instead. Previously, if True, enabled
+            diagnostic logging messages.
     """
     dmin = np.nanmin(field)
     dmax = np.nanmax(field)
@@ -447,8 +543,9 @@ def calculate_levels(
     clevs: Any = []
 
     if levels_step is None:
-        if verbose:
-            print("calculate_levels - generating automatic contour levels")
+        logger.info(
+            "Running calculate_levels to generate automatic contour levels."
+        )
 
         if level_spacing in ("outlier", "inspect"):
             hist = np.histogram(field, 100)[0]
@@ -472,11 +569,10 @@ def calculate_levels(
             if isinstance(
                 np.ma.min(dmin), np.ma.core.MaskedConstant
             ) or isinstance(np.ma.min(dmax), np.ma.core.MaskedConstant):
-                if verbose:
-                    print(
-                        "calculate_levels warning - data is entirely masked; "
-                        "setting levels to 0 and 0.1"
-                    )
+                logger.warning(
+                    "For calculate_levels: data is entirely masked, so "
+                    "setting levels to 0.0 and 0.1."
+                )
                 dmin = 0.0
                 dmax = 0.1
 
@@ -524,10 +620,10 @@ def calculate_levels(
                 clevs = np.concatenate([-1.0 * clevs[::-1], [0.0], clevs])
 
     else:
-        if verbose:
-            print(
-                "calculate_levels - using specified step to generate contour levels"
-            )
+        logger.info(
+            "For calculate_levels: using specified 'levels_step' to generate "
+            "contour levels."
+        )
 
         step = levels_step
         if isinstance(step, int):
@@ -1136,6 +1232,7 @@ def find_z(field: Any) -> str | None:
     return myz
 
 
+@_deprecated_keyword("verbose", "3.7.0")
 def cf_data_assign(
     f: Any,
     colorbar_title: str | None = None,
@@ -1145,25 +1242,26 @@ def cf_data_assign(
     """Extract arrays and metadata from a CF field for contouring.
 
     This is the refactored, pure version of the legacy ``_cf_data_assign``
-    function.  It has no dependency on ``plotvars`` global state; the one
+    function. It has no dependency on ``plotvars`` global state; the one
     piece of state it previously read (``plotvars.proj``) is passed explicitly
     via the *proj* parameter.
 
-    Parameters
-    ----------
-    f : cf.Field
-        Input CF field.
-    colorbar_title : str or None
-        Override colorbar title; if None, derived from field metadata.
-    verbose : bool or None
-        Print diagnostic information when True.
-    proj : str
-        Current map projection (default ``'cyl'``).  Used to decide whether
-        to look for auxiliary lon/lat coordinates on rotated-pole fields.
+    Args:
+        f (cf.Field): Input CF field.
+        colorbar_title (str or None): Override colorbar title. If None,
+            derive it from the field metadata.
+        proj (str): Current map projection (default ``'cyl'``). Used to
+            decide whether to look for auxiliary longitude and latitude
+            coordinates on rotated-pole fields.
 
-    Returns
-    -------
-    field, x, y, ptype, colorbar_title, xlabel, ylabel, xpole, ypole
+    Returns:
+        tuple: A tuple containing the field, x and y arrays, plot type,
+            colorbar title, x and y labels, and x and y pole coordinates.
+
+    Deprecated arguments:
+        verbose: Deprecated since version 3.7.0. Use logging configuration
+            via ``cfp.log_level()`` instead. Previously, if True, printed
+            diagnostic information.
     """
     import cartopy.crs as _ccrs
     import cf as _cf
@@ -1177,18 +1275,21 @@ def cf_data_assign(
     ):
         if ndim > 2 or ndim < 1:
             if ndim > 2:
-                errstr = "cf_data_assign error - data has too many dimensions"
+                errstr = "cf_data_assign: data has too many dimensions. "
             else:
-                errstr = "cf_data_assign error - data has too few dimensions"
-            errstr += "\n cf-plot requires one or two dimensional data\n"
+                errstr = "cf_data_assign: data has too few dimensions. "
+
+            errstr += "cf-plot requires one or two dimensional data. Got: "
             for mydim in list(f.dimension_coordinates()):
                 sn = getattr(f.construct(mydim), "standard_name", False)
                 ln = getattr(f.construct(mydim), "long_name", False)
+
                 if sn:
-                    errstr += f"{mydim},{sn},{f.construct(mydim).size}\n"
+                    errstr += f"{mydim}, {sn}, {f.construct(mydim).size}"
                 elif ln:
-                    errstr += f"{mydim},{ln},{f.construct(mydim).size}\n"
-            raise Warning(errstr)
+                    errstr += f"{mydim}, {ln}, {f.construct(mydim).size}"
+
+            raise ValueError(errstr)
 
     lons = lats = height = time = None
     has_lons = has_lats = has_height = has_time = False
@@ -1203,35 +1304,29 @@ def cf_data_assign(
         c = f.coord(mycoord)
         if c.X:
             lons = np.squeeze(f.construct(mycoord).array)
-            if verbose:
-                print("lons -", lons)
+            logger.info("lons: ", lons)
             if np.size(lons) > 1:
                 has_lons = True
         if c.Y:
             lats = np.squeeze(f.construct(mycoord).array)
-            if verbose:
-                print("lats -", lats)
+            logger.info("lats: ", lats)
             if np.size(lats) > 1:
                 has_lats = True
         if c.Z:
             height = np.squeeze(f.construct(mycoord).array)
-            if verbose:
-                print("height -", height)
+            logger.info("height: ", height)
             if np.size(height) > 1:
                 has_height = True
         if c.T:
             time = np.squeeze(f.construct(mycoord).array)
-            if verbose:
-                print("time -", time)
+            logger.info("time: ", time)
             if np.size(time) > 1:
                 has_time = True
 
     field = np.squeeze(f.array)
 
     if str(f.dtype) == "bool":
-        print(
-            "\n\n\n Warning - boolean data found - converting to integers\n\n\n"
-        )
+        logger.warning("Boolean data found: converting to integers")
         g = deepcopy(f)
         g.dtype = int
         field = np.squeeze(g.array)
@@ -1397,12 +1492,11 @@ def cf_data_assign(
                         xunits_str = f"({xunits})" if xunits else ""
                         xlabel = cf_var_name(field=f, dim=mycoord) + xunits_str
                     count += 1
-            except ValueError:
-                errstr = (
-                    "\n\ncf_data_assign - cannot find data to return\n\n"
-                    f"{f.constructs.domain_axis_identity(d)}\n\n"
+            except ValueError:  # SLB TODO too large a try/except block
+                raise ValueError(
+                    "In cf_data_assign: cannot find data to return from "
+                    f"{f.constructs.domain_axis_identity(d)}."
                 )
-                raise Warning(errstr)
 
     # Derive colorbar title from field metadata
     if colorbar_title is None:
@@ -1429,7 +1523,7 @@ def cf_data_assign(
 def add_cyclic(
     field: np.ndarray, lons: np.ndarray
 ) -> tuple[np.ndarray, np.ndarray]:
-    """Add a cyclic longitude column if the grid doesn't span the full 360°.
+    """Add a cyclic longitude column if the grid doesn't span full 360 degrees.
 
     Wraps cartopy_util.add_cyclic_point with float-rounding fallback for
     uneven longitude spacing due to numpy precision.
