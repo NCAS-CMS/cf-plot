@@ -1,6 +1,8 @@
 import logging
 import unittest
 
+import cf
+
 import cfplot as cfp
 
 
@@ -9,14 +11,13 @@ class LogLevelTest(unittest.TestCase):
 
     def setUp(self):
         self.logger = logging.getLogger("cfplot")
-        self.cf_logger = logging.getLogger("cf")
 
         self.original_level = self.logger.level
-        self.original_cf_level = self.cf_logger.level
+        self.original_cf_level = cf.log_level()
 
     def tearDown(self):
         self.logger.setLevel(self.original_level)
-        self.cf_logger.setLevel(self.original_cf_level)
+        cf.log_level(self.original_cf_level)
 
     def test_get_level(self):
         """Test getting the current effective logging level."""
@@ -46,20 +47,22 @@ class LogLevelTest(unittest.TestCase):
         self.assertEqual(self.logger.level, logging.DEBUG)
 
     def test_set_dependency_level(self):
-        """Test setting the logging level for dependencies."""
-        self.logger.setLevel(logging.WARNING)
-        self.cf_logger.setLevel(logging.WARNING)
+        """Test setting the logging level for cf-python."""
+        cfp.log_level(logging.DEBUG, dependencies=True)
 
-        previous_level = cfp.log_level(logging.DEBUG, dependencies=True)
-
-        self.assertEqual(previous_level, "WARNING")
+        self.assertEqual(str(cf.log_level()), "DEBUG")
         self.assertEqual(self.logger.level, logging.DEBUG)
-        self.assertEqual(self.cf_logger.level, logging.DEBUG)
+
+    def test_set_dependency_level_string(self):
+        """Test setting the cf-python logging level using a string."""
+        cfp.log_level("INFO", dependencies=True)
+
+        self.assertEqual(str(cf.log_level()), "INFO")
 
     def test_dependencies_unchanged_by_default(self):
-        """Test that dependency levels are unchanged by default."""
-        self.cf_logger.setLevel(logging.ERROR)
+        """Test that cf-python logging is unchanged by default."""
+        cf.log_level("WARNING")
 
         cfp.log_level(logging.DEBUG)
 
-        self.assertEqual(self.cf_logger.level, logging.ERROR)
+        self.assertEqual(str(cf.log_level()), "WARNING")
