@@ -102,9 +102,6 @@ def lineplot(
         x: x-coordinates of the data in *y*.
         y: y-coordinates of the data in *x*.
 
-        verbose: Set to ``1`` to display a verbose listing of the operations
-            performed by ``lineplot``.
-
         linestyle: Line style. Defaults to ``'-'``.
         color: Line colour. Defaults to Matplotlib's colour scheme unless
             explicitly specified.
@@ -168,6 +165,12 @@ def lineplot(
 
         xname: Deprecated keyword.
         yname: Deprecated keyword.
+
+        Deprecated arguments:
+            verbose: Deprecated since version 3.7.0. Use logging
+                configuration via ``cfp.log_level()`` instead.
+                Previously, set to ``1`` to display a verbose listing
+                of the operations performed by ``lineplot``.
 
     Returns:
         None.

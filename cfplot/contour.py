@@ -2530,9 +2530,6 @@ def con(f=None, x=None, y=None, **kwargs):
             per-frame titles. Available fields are ``{title}``, ``{frame}``
             and ``{axis}``.
 
-        verbose: Set to ``1`` to display a verbose listing of the operations
-            performed by ``con``.
-
         axes: If ``True``, plot the x- and y-axes.
         swap_axes: If ``True``, swap the plotted axes. Only valid for
             x, y, z versus t plots.
@@ -2632,6 +2629,12 @@ def con(f=None, x=None, y=None, **kwargs):
                  - Outlier-based contour level spacing
                * - ``'inspect'``
                  - Inspect contour levels
+
+        Deprecated arguments:
+            verbose: Deprecated since version 3.7.0. Use logging
+                configuration via ``cfp.log_level()`` instead.
+                Previously, set to ``1`` to display a verbose listing
+                of the operations performed by ``con``.
 
     Returns:
         None.

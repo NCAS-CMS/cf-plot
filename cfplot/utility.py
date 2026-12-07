@@ -516,25 +516,22 @@ def calculate_levels(
 ) -> tuple[np.ndarray, int, float]:
     """Calculate contour levels automatically from field data.
 
-    Parameters
-    ----------
-    field : ndarray
-        The data field to generate levels for.
-    level_spacing : str
-        One of 'linear', 'outlier', 'inspect', 'log', 'loglike'.
-    levels_step : scalar or None
-        If given, generate levels with this step size instead of auto.
-    verbose : bool or None
-        If True, logger.info diagnostic messages.
+    Args:
+        field: The data field to generate levels for.
+        level_spacing: Contour level spacing. Options are ``'linear'``,
+            ``'outlier'``, ``'inspect'``, ``'log'``, and ``'loglike'``.
+        levels_step: If given, generate levels with this step size instead
+            of determining them automatically.
 
-    Returns
-    -------
-    clevs : ndarray
-        Array of contour levels.
-    mult : int
-        Multiplier exponent applied (10 ** mult).
-    fmult : float
-        Inverse multiplier (10 ** -mult).
+    Returns:
+        clevs (ndarray): Array of contour levels.
+        mult (int): Multiplier exponent applied (10 ** mult).
+        fmult (float): Inverse multiplier (10 ** -mult).
+
+    Deprecated arguments:
+        verbose: Deprecated since version 3.7.0. Use logging configuration
+            via ``cfp.log_level()`` instead. Previously, if True, enabled
+            diagnostic logging messages.
     """
     dmin = np.nanmin(field)
     dmax = np.nanmax(field)
@@ -1245,25 +1242,26 @@ def cf_data_assign(
     """Extract arrays and metadata from a CF field for contouring.
 
     This is the refactored, pure version of the legacy ``_cf_data_assign``
-    function.  It has no dependency on ``plotvars`` global state; the one
+    function. It has no dependency on ``plotvars`` global state; the one
     piece of state it previously read (``plotvars.proj``) is passed explicitly
     via the *proj* parameter.
 
-    Parameters
-    ----------
-    f : cf.Field
-        Input CF field.
-    colorbar_title : str or None
-        Override colorbar title; if None, derived from field metadata.
-    verbose : bool or None
-        Print diagnostic information when True.
-    proj : str
-        Current map projection (default ``'cyl'``).  Used to decide whether
-        to look for auxiliary lon/lat coordinates on rotated-pole fields.
+    Args:
+        f (cf.Field): Input CF field.
+        colorbar_title (str or None): Override colorbar title. If None,
+            derive it from the field metadata.
+        proj (str): Current map projection (default ``'cyl'``). Used to
+            decide whether to look for auxiliary longitude and latitude
+            coordinates on rotated-pole fields.
 
-    Returns
-    -------
-    field, x, y, ptype, colorbar_title, xlabel, ylabel, xpole, ypole
+    Returns:
+        tuple: A tuple containing the field, x and y arrays, plot type,
+            colorbar title, x and y labels, and x and y pole coordinates.
+
+    Deprecated arguments:
+        verbose: Deprecated since version 3.7.0. Use logging configuration
+            via ``cfp.log_level()`` instead. Previously, if True, printed
+            diagnostic information.
     """
     import cartopy.crs as _ccrs
     import cf as _cf

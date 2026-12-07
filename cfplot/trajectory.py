@@ -134,8 +134,6 @@ def traj(
         legend: If ``True``, plot markers in different colours according to
             a set of user-defined levels. Defaults to ``False``.
         zorder: Plotting order. Defaults to ``None``.
-        verbose: Set to ``True`` to display a verbose listing of the
-            operations performed by ``traj``. Defaults to ``None``.
 
         The following parameters override the corresponding defaults
         derived from CF data:
@@ -186,6 +184,12 @@ def traj(
         head_length: Length of the vector arrowheads. Defaults to ``2.0``.
         fc: Vector face colour. Defaults to ``'k'``.
         ec: Vector edge colour. Defaults to ``'k'``.
+
+        Deprecated arguments:
+            verbose: Deprecated since version 3.7.0. Use logging
+                configuration via ``cfp.log_level()`` instead.
+                Previously, set to ``1`` to display a verbose listing
+                of the operations performed by ``traj``.
 
     Returns:
         None.
