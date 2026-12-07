@@ -19,6 +19,10 @@ Unreleased development version
 
 #### Version `3.7.0`, released ???
 
+* Add module-wide logging, configurable with a new `cfp.log_level`
+  function, for global verbosity control, to replace all `verbose`
+  keywords to functions which have been deprecated
+  (https://github.com/NCAS-CMS/cf-plot/issues/41)
 * Update examples in the documentation to showcase clearer and more
   enticing plots (https://github.com/NCAS-CMS/cf-plot/issues/175)
 
