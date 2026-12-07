@@ -19,6 +19,39 @@ import numpy as np
 logger = logging.getLogger(__name__)
 
 
+def log_level(level=None, dependencies=False):
+    """Get or set the logging level for cf-plot.
+
+    :Parameters:
+        level: `int` or `str`, optional
+            The logging level to set. Accepts an integer (e.g. `10` for
+            DEBUG or `20` for INFO), a logging level constant (e.g.
+            `logging.DEBUG` or `logging.INFO`), or a string level name
+            (e.g. `"DEBUG"` or `"INFO"`). If None, return the current
+            logging level without changing it.
+        dependencies: `bool`, optional
+            If True, also get or set the logging level for selected
+            dependencies, namely cf-python. Defaults to False.
+
+    :Returns:
+        `str`
+            The previous effective logging level, by string name
+            (not integer equivalent).
+    """
+    logger = logging.getLogger("cfplot")
+    current_level = logging.getLevelName(logger.getEffectiveLevel())
+
+    if level is None:
+        return current_level
+
+    logger.setLevel(level)
+
+    if dependencies:
+        logging.getLogger("cf").setLevel(level)
+
+    return current_level
+
+
 def _deprecated_keyword(keyword, version):
     """Deprecate a keyword argument and report the version of deprecation."""
 
