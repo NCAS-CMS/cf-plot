@@ -169,6 +169,12 @@ class pvars:
         tspace_month: Any = None
         tspace_day: Any = None
         tspace_hour: Any = None
+        use_tex: bool = False
+        font_family: Any = field(
+            default_factory=lambda: matplotlib.rcParamsDefault[
+                "font.family"
+            ].copy()
+        )
 
     _SECTION_TYPES: ClassVar[dict[str, type]] = {
         "map": MapState,
@@ -356,6 +362,8 @@ _SETVARS_KEYS = [
     "file",
     "dpi",
     "tight",
+    "use_tex",
+    "font_family",
     "tspace_year",
     "tspace_month",
     "tspace_day",
@@ -444,3 +452,6 @@ def setvars(**kwargs: Any) -> None:
         )
 
     pyplot.ioff()
+
+    matplotlib.rcParams["text.usetex"] = plotvars.use_tex
+    matplotlib.rcParams["font.family"] = plotvars.font_family
