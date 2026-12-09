@@ -486,43 +486,47 @@ def setvars(**kwargs: Any) -> None:
     parameters:
         - configure plot output:
             - ``file``, ``viewer``, ``dpi``, ``tight``
-        - configure titles and text appearance:
-            - ``title_fontsize``, ``title_fontweight``,
-              ``text_fontsize``, ``text_fontweight``,
-              ``axis_label_fontsize``, ``axis_label_fontweight``,
-              ``colorbar_fontsize``, ``colorbar_fontweight``,
-              ``legend_text_size``, ``legend_text_weight``,
-              ``master_title_fontsize``, ``master_title_fontweight``,
-              ``fontweight``
-        - configure master titles:
-            - ``master_title``, ``master_title_location``
-        - configure axes and tick labels:
-            - ``axis_width``, ``xtick_label_rotation``,
-              ``xtick_label_align``, ``ytick_label_rotation``,
-              ``ytick_label_align``, ``degsym``
-        - configure map features and rotated grids:
+        - configure land, ocean and lake features:
             - ``land_color``, ``ocean_color``, ``lake_color``,
               ``continent_color``, ``continent_thickness``,
-              ``continent_linestyle``, ``feature_zorder``,
-              ``rotated_continents``, ``rotated_grid``,
-              ``rotated_grid_spacing``, ``rotated_deg_spacing``,
-              ``rotated_grid_thickness``, ``rotated_labels``
+              ``continent_linestyle``
+        - configure general text appearance:
+            - ``text_fontsize``, ``text_fontweight``, ``fontweight``
+        - configure colourbar text:
+            - ``colorbar_fontsize``, ``colorbar_fontweight``
+        - configure axis label appearance:
+            - ``axis_label_fontsize``, ``axis_label_fontweight``
+        - configure axes and tick labels:
+            - ``xtick_label_rotation``, ``xtick_label_align``,
+              ``ytick_label_rotation``, ``ytick_label_align``,
+              ``axis_width``
+        - configure titles:
+            - ``title``, ``title_fontsize``, ``title_fontweight``,
+              ``master_title``, ``master_title_fontsize``,
+              ``master_title_fontweight``, ``master_title_location``
+        - configure legends:
+            - ``legend_text_weight``, ``legend_frame``,
+              ``legend_frame_edge_color``, ``legend_frame_face_color``
         - configure grid appearance:
             - ``grid``, ``grid_x_spacing``, ``grid_y_spacing``,
-              ``grid_colour``, ``grid_linestyle``, ``grid_thickness``,
-              ``grid_zorder``
-        - configure legends:
-            - ``legend_frame``, ``legend_frame_edge_color``,
-              ``legend_frame_face_color``
+              ``grid_zorder``, ``grid_colour``, ``grid_linestyle``,
+              ``grid_thickness``
+        - configure other decoration:
+            - ``legend_text_size``, ``feature_zorder``, ``degsym``
         - configure colour scales and contour levels:
-            - ``cs_uniform``, ``level_spacing``
+            - ``level_spacing``, ``cs_uniform``
         - configure time axis spacing:
             - ``tspace_year``, ``tspace_month``, ``tspace_day``,
               ``tspace_hour``
+        - configure rotated grids:
+            - ``rotated_grid_spacing``, ``rotated_deg_spacing``,
+              ``rotated_continents``, ``rotated_grid``,
+              ``rotated_grid_thickness``, ``rotated_labels``
         - configure LaTeX rendering and fonts:
             - ``use_tex``, ``font_family``
 
     Args:
+
         file: Output file name. Default is ``None`` TODO.
         viewer: Plot viewer. Default is ``"display"`` (ImageMagick
             display program). Use ``"matplotlib"`` to display the
@@ -531,27 +535,24 @@ def setvars(**kwargs: Any) -> None:
         tight: Whether to remove whitespace around the plot.
             Default is ``False``.
 
-        title_fontsize: Title font size. Default is ``15``.
-        title_fontweight: Title font weight. Default is ``"normal"``.
+        land_color: Land colour. Default is ``None``.
+        ocean_color: Ocean colour. Default is ``None``.
+        lake_color: Lake colour. Default is ``None``.
+        continent_color: Continent colour. Default is ``"k"`` (black).
+        continent_thickness: Continent line thickness. Default is ``1.5``.
+        continent_linestyle: Continent line style. Default is ``"solid"``.
+
         text_fontsize: Text font size. Default is ``11``.
         text_fontweight: Text font weight. Default is ``"normal"``.
-        axis_label_fontsize: Axis label font size. Default is ``11``.
-        axis_label_fontweight: Axis label font weight. Default is
-            ``"normal"``.
-        colorbar_fontsize: Colorbar text size. Default is ``11``.
-        colorbar_fontweight: Colorbar font weight. Default is ``"normal"``.
-        legend_text_size: Legend text size. Default is ``11``.
-        legend_text_weight: Legend text weight. Default is ``"normal"``.
-        master_title_fontsize: Master title font size. Default is ``30``.
-        master_title_fontweight: Master title font weight. Default is
-            ``"normal"``.
         fontweight: General font weight. Default is ``"normal"``.
 
-        master_title: Master title text. Default is ``None``.
-        master_title_location: Master title location. Default is
-            ``[0.5, 0.95]``.
+        colorbar_fontsize: Colorbar text size. Default is ``11``.
+        colorbar_fontweight: Colorbar font weight. Default is ``"normal"``.
 
-        axis_width: Width of the axes lines. Default is ``None``.
+        axis_label_fontsize: Axis label font size. Default is ``11``.
+        axis_label_fontweight: Axis label font weight. Default is
+            ``"normal``.
+
         xtick_label_rotation: Rotation of x-axis tick labels.
             Default is ``0``.
         xtick_label_align: Alignment of x-axis tick labels.
@@ -560,37 +561,19 @@ def setvars(**kwargs: Any) -> None:
             Default is ``0``.
         ytick_label_align: Alignment of y-axis tick labels.
             Default is ``"right"``.
-        degsym: Whether to add degree symbols to longitude and latitude
-            axis labels. Default is ``False``.
+        axis_width: Width of the axes lines. Default is ``None``.
 
-        land_color: Land colour. Default is ``None``.
-        ocean_color: Ocean colour. Default is ``None``.
-        lake_color: Lake colour. Default is ``None``.
-        continent_color: Continent colour. Default is ``"k"`` (black).
-        continent_thickness: Continent line thickness. Default is ``1.5``.
-        continent_linestyle: Continent line style. Default is ``"solid"``.
-        feature_zorder: Plotting z-order for land, ocean and lake features.
-            Default is ``None``.
-        rotated_continents: Whether to draw rotated continents.
-            Default is ``True``.
-        rotated_grid: Whether to draw the rotated grid. Default is ``True``.
-        rotated_grid_spacing: Rotated grid spacing in degrees.
-            Default is ``10``.
-        rotated_deg_spacing: Spacing between rotated graticule dots in
-            degrees. Default is ``0.75``.
-        rotated_grid_thickness: Rotated longitude and latitude line
-            thickness. Default is ``1.0``.
-        rotated_labels: Whether to draw rotated grid labels.
-            Default is ``True``.
+        title: Title text. Default is ``None``.
+        title_fontsize: Title font size. Default is ``15``.
+        title_fontweight: Title font weight. Default is ``"normal"``.
+        master_title: Master title text. Default is ``None``.
+        master_title_fontsize: Master title font size. Default is ``30``.
+        master_title_fontweight: Master title font weight. Default is
+            ``"normal"``.
+        master_title_location: Master title location. Default is
+            ``[0.5, 0.95]``.
 
-        grid: Whether to draw a grid. Default is ``False``.
-        grid_x_spacing: Grid longitude spacing in degrees. Default is ``60``.
-        grid_y_spacing: Grid latitude spacing in degrees. Default is ``30``.
-        grid_colour: Grid colour. Default is ``"k"`` (black).
-        grid_linestyle: Grid line style. Default is ``"--"``.
-        grid_thickness: Grid line thickness. Default is ``1.0``.
-        grid_zorder: Plotting order for grid lines. Default is ``100``.
-
+        legend_text_weight: Legend text weight. Default is ``"normal"``.
         legend_frame: Whether to draw a frame around a line plot legend.
             Default is ``True``.
         legend_frame_edge_color: Colour of the legend frame.
@@ -598,16 +581,42 @@ def setvars(**kwargs: Any) -> None:
         legend_frame_face_color: Colour of the legend background.
             Default is ``None``.
 
-        cs_uniform: Whether to use a uniform differential colour scale.
-            Default is ``True``.
+        grid: Whether to draw a grid. Default is ``False``.
+        grid_x_spacing: Grid longitude spacing in degrees. Default is ``60``.
+        grid_y_spacing: Grid latitude spacing in degrees. Default is ``30``.
+        grid_zorder: Plotting order for grid lines. Default is ``100``.
+        grid_colour: Grid colour. Default is ``"k"`` (black).
+        grid_linestyle: Grid line style. Default is ``"--"``.
+        grid_thickness: Grid line thickness. Default is ``1.0``.
+
+        legend_text_size: Legend text size. Default is ``11``.
+        feature_zorder: Plotting z-order for land, ocean and lake features.
+            Default is ``None``.
+        degsym: Whether to add degree symbols to longitude and latitude
+            axis labels. Default is ``False``.
+
         level_spacing: Default contour level spacing. Options are
             ``"linear"``, ``"log"``, ``"loglike"``, ``"outlier"``
             and ``"inspect"``. Default is ``None``.
+        cs_uniform: Whether to use a uniform differential colour scale.
+            Default is ``True``.
 
         tspace_year: Time axis spacing in years. Default is ``None``.
         tspace_month: Time axis spacing in months. Default is ``None``.
         tspace_day: Time axis spacing in days. Default is ``None``.
         tspace_hour: Time axis spacing in hours. Default is ``None``.
+
+        rotated_grid_spacing: Rotated grid spacing in degrees.
+            Default is ``10``.
+        rotated_deg_spacing: Spacing between rotated graticule dots in
+            degrees. Default is ``0.75``.
+        rotated_continents: Whether to draw rotated continents.
+            Default is ``True``.
+        rotated_grid: Whether to draw the rotated grid. Default is ``True``.
+        rotated_grid_thickness: Rotated longitude and latitude line
+            thickness. Default is ``1.0``.
+        rotated_labels: Whether to draw rotated grid labels.
+            Default is ``True``.
 
         use_tex: Whether to use an external LaTeX installation for text
             rendering instead of Matplotlib's built-in MathText renderer.
