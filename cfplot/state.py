@@ -298,6 +298,8 @@ class pvars:
 
 def _reset_runtime_state() -> None:
     """Reset shared plotting runtime state back to defaults."""
+
+    # SLB TODO check all plotvars are reset here, why only a subset?
     plotvars.master_plot = None
     plotvars.plot = None
     plotvars.mymap = None
