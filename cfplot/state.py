@@ -513,6 +513,12 @@ def setvars(**kwargs: Any) -> None:
         level_spacing: Default contour level spacing. Options are
             ``"linear"``, ``"log"``, ``"loglike"``, ``"outlier"``
             and ``"inspect"``. Default is ``None``.
+        use_tex: Whether to use an external LaTeX installation for text
+            rendering instead of Matplotlib's built-in MathText renderer.
+            Default is ``False``.
+        font_family: Matplotlib font family used for plot text, e.g.
+            ``"serif"``, ``"sans-serif"`` or ``"monospace"``.
+            Default is Matplotlib's default font family.
 
     Notes:
         Calling ``setvars()`` without arguments resets all configuration
