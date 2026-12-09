@@ -527,17 +527,23 @@ def setvars(**kwargs: Any) -> None:
 
     Args:
 
-        file: Output file name. Default is ``None`` TODO.
+        file: Output file name. Default is ``None`` which results in a
+            default file of name 'cfplot.png'.
         viewer: Plot viewer. Default is ``"display"`` (ImageMagick
             display program). Use ``"matplotlib"`` to display the
             figure using Matplotlib.
-        dpi: Dots per inch setting. Default is ``None``. TODO
+        dpi: Resolution in dots per inch. Defaults
+            to ``None`` which defers to the matplotlib default value
+            (normally ``100.0``, see :ref:`matplotlib configuration
+            <matplotlib:customizing>` and the
+            `Matplotlib figure.dpi configuration
+            <https://matplotlib.org/stable/users/explain/configuration.html#figure>`_).
         tight: Whether to remove whitespace around the plot.
             Default is ``False``.
 
-        land_color: Land colour. Default is ``None``.
-        ocean_color: Ocean colour. Default is ``None``.
-        lake_color: Lake colour. Default is ``None``.
+        land_color: Land colour. Default is ``None`` for no colour.
+        ocean_color: Ocean colour. Default is ``None`` for no colour.
+        lake_color: Lake colour. Default is ``None`` for no colour.
         continent_color: Continent colour. Default is ``"k"`` (black).
         continent_thickness: Continent line thickness. Default is ``1.5``.
         continent_linestyle: Continent line style. Default is ``"solid"``.
@@ -561,12 +567,14 @@ def setvars(**kwargs: Any) -> None:
             Default is ``0``.
         ytick_label_align: Alignment of y-axis tick labels.
             Default is ``"right"``.
-        axis_width: Width of the axes lines. Default is ``None``.
+        axis_width: Width of the axes lines, in points. Default is
+            ``None`` which uses Matplotlib's default of ``0.8``.
 
-        title: Title text. Default is ``None``.
+        title: Title text. Default is ``None`` for no title.
         title_fontsize: Title font size. Default is ``15``.
         title_fontweight: Title font weight. Default is ``"normal"``.
-        master_title: Master title text. Default is ``None``.
+        master_title: Master title text. Default is ``None`` for no
+            master title.
         master_title_fontsize: Master title font size. Default is ``30``.
         master_title_fontweight: Master title font weight. Default is
             ``"normal"``.
@@ -581,7 +589,7 @@ def setvars(**kwargs: Any) -> None:
         legend_frame_face_color: Colour of the legend background.
             Default is ``None``.
 
-        grid: Whether to draw a grid. Default is ``False``.
+        grid: Whether to draw a grid. Default is ``False`` for no grid.
         grid_x_spacing: Grid longitude spacing in degrees. Default is ``60``.
         grid_y_spacing: Grid latitude spacing in degrees. Default is ``30``.
         grid_zorder: Plotting order for grid lines. Default is ``100``.
@@ -591,36 +599,51 @@ def setvars(**kwargs: Any) -> None:
 
         legend_text_size: Legend text size. Default is ``11``.
         feature_zorder: Plotting z-order for land, ocean and lake features.
-            Default is ``None``.
+            Default is 999, which is so high a value as to be almost
+            always foregrounded.
         degsym: Whether to add degree symbols to longitude and latitude
-            axis labels. Default is ``False``.
+            axis labels. Default is ``False`` to not add these.
 
         level_spacing: Default contour level spacing. Options are
             ``"linear"``, ``"log"``, ``"loglike"``, ``"outlier"``
-            and ``"inspect"``. Default is ``None``.
+            and ``"inspect"``. Default is ``None`` which takes the
+            "linear" value.
         cs_uniform: Whether to use a uniform differential colour scale.
-            Default is ``True``.
+            Default is ``True`` to use such a scale.
 
-        tspace_year: Time axis spacing in years. Default is ``None``.
-        tspace_month: Time axis spacing in months. Default is ``None``.
-        tspace_day: Time axis spacing in days. Default is ``None``.
-        tspace_hour: Time axis spacing in hours. Default is ``None``.
+        tspace_year: Time axis spacing in years. Default is ``None``
+            which results in auto-calculation to produce a
+            balanced spacing based on the relevant time axes of the
+            input data.
+        tspace_month: Time axis spacing in months. Default is ``None``
+            which results in auto-calculation to produce a
+            balanced spacing based on the relevant time axes of the
+            input data.
+        tspace_day: Time axis spacing in days. Default is ``None``
+            which results in auto-calculation to produce a
+            balanced spacing based on the relevant time axes of the
+            input data.
+        tspace_hour: Time axis spacing in hours. Default is ``None``
+            which results in auto-calculation to produce a
+            balanced spacing based on the relevant time axes of the
+            input data.
 
         rotated_grid_spacing: Rotated grid spacing in degrees.
             Default is ``10``.
         rotated_deg_spacing: Spacing between rotated graticule dots in
             degrees. Default is ``0.75``.
         rotated_continents: Whether to draw rotated continents.
-            Default is ``True``.
-        rotated_grid: Whether to draw the rotated grid. Default is ``True``.
+            Default is ``True`` to draw these.
+        rotated_grid: Whether to draw the rotated grid. Default is
+            ``True`` to draw this.
         rotated_grid_thickness: Rotated longitude and latitude line
             thickness. Default is ``1.0``.
         rotated_labels: Whether to draw rotated grid labels.
-            Default is ``True``.
+            Default is ``True`` to draw these.
 
         use_tex: Whether to use an external LaTeX installation for text
             rendering instead of Matplotlib's built-in MathText renderer.
-            Default is ``False``.
+            Default is ``False`` to not use this.
         font_family: Matplotlib font family used for plot text, e.g.
             ``"serif"``, ``"sans-serif"`` or ``"monospace"``.
             Default is Matplotlib's default font family.
