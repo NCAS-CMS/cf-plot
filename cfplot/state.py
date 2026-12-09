@@ -23,15 +23,20 @@ class pvars:
 
     @dataclass
     class MapState:
+        # Projection and resolution
         proj: str = "cyl"
         resolution: str = "110m"
+
+        # Grid mapping related
         lonmin: float = -180
         lonmax: float = 180
         latmin: float = -90
         latmax: float = 90
-        boundinglat: float = 0
         lon_0: float = 0
         lat_0: float = 40
+        boundinglat: float = 0
+
+        # Rotated grid spacing related
         rotated_grid_spacing: float = 10
         rotated_deg_spacing: float = 0.75
         rotated_continents: bool = True
@@ -41,6 +46,7 @@ class pvars:
 
     @dataclass
     class AxesState:
+        # Minima and maxima
         xmin: Any = None
         xmax: Any = None
         ymin: Any = None
@@ -53,47 +59,62 @@ class pvars:
         graph_xmax: Any = None
         graph_ymin: Any = None
         graph_ymax: Any = None
+
+        # Ticks and tick labelling
         xticks: Any = None
         xticklabels: Any = None
-        xlabel: Any = None
         yticks: Any = None
         yticklabels: Any = None
+        xtick_label_rotation: int = 0
+        xtick_label_align: str = "center"
+        ytick_label_rotation: int = 0
+        ytick_label_align: str = "right"
+        xlabel: Any = None
         ylabel: Any = None
+
+        # Misc.
         xlog: Any = None
         ylog: Any = None
         xstep: Any = None
         ystep: Any = None
         twinx: Any = False
         twiny: Any = False
-        xtick_label_rotation: int = 0
-        xtick_label_align: str = "center"
-        ytick_label_rotation: int = 0
-        ytick_label_align: str = "right"
         axis_width: Any = None
 
     @dataclass
     class DecorationState:
+        # Title related
         title: Any = None
+        title_fontsize: int = 15
+        title_fontweight: str = "normal"
         master_title: Any = None
+        master_title_fontsize: int = 30
+        master_title_fontweight: str = "normal"
         master_title_location: list[float] = field(
             default_factory=lambda: [0.5, 0.95]
         )
+        titles_con_called: bool = False
+
+        # General text related
         text_fontsize: int = 11
-        axis_label_fontsize: int = 11
-        colorbar_fontsize: int = 11
-        title_fontsize: int = 15
-        master_title_fontsize: int = 30
-        legend_text_size: int = 11
-        fontweight: str = "normal"
         text_fontweight: str = "normal"
-        axis_label_fontweight: str = "normal"
-        colorbar_fontweight: str = "normal"
-        title_fontweight: str = "normal"
-        master_title_fontweight: str = "normal"
+        fontweight: str = "normal"  # TODO SLB is this required?
+
+        # Legend related
         legend_text_weight: str = "normal"
         legend_frame: bool = True
         legend_frame_edge_color: str = "k"
         legend_frame_face_color: Any = None
+
+        # Land border / coastline related
+        land_color: Any = None
+        ocean_color: Any = None
+        lake_color: Any = None
+        continent_color: Any = None
+        continent_thickness: Any = None
+        continent_linestyle: Any = None
+
+        # Grid related
         grid: bool = False
         grid_x_spacing: float = 60
         grid_y_spacing: float = 30
@@ -101,50 +122,70 @@ class pvars:
         grid_colour: str = "k"
         grid_linestyle: str = "--"
         grid_thickness: float = 1.0
+
+        # Colourbar related
+        colorbar_fontsize: int = 11
+        colorbar_fontweight: str = "normal"
+
+        # Axis labelled related
+        axis_label_fontsize: int = 11
+        axis_label_fontweight: str = "normal"
+
+        # Misc.
+        legend_text_size: int = 11
         feature_zorder: int = 999
-        land_color: Any = None
-        ocean_color: Any = None
-        lake_color: Any = None
-        continent_color: Any = None
-        continent_thickness: Any = None
-        continent_linestyle: Any = None
         degsym: bool = False
-        titles_con_called: bool = False
 
     @dataclass
     class LayoutState:
-        rows: int = 1
-        columns: int = 1
-        pos: int = 1
-        gpos_called: bool = False
+        # Orientation and aspect
         orientation: str = "landscape"
         aspect: str = "equal"
 
+        # Rows and columns
+        rows: int = 1
+        columns: int = 1
+
+        # Positioning (in a gpos sense)
+        pos: int = 1
+        gpos_called: bool = False
+
     @dataclass
     class ScaleState:
+        # Levels related
         levels: Any = None
         levels_min: Any = None
         levels_max: Any = None
         levels_step: Any = None
         levels_extend: str = "both"
         level_spacing: Any = None
+
+        # Colour scale related
         cs_uniform: bool = True
         cs: Any = None
         cscale_flag: int = 0
         cs_user: str = "cscale1"
+
+        # Misc.
         norm: Any = None
 
     @dataclass
     class RuntimeState:
+        # General runtime
         plot_type: int = 1
         master_plot: Any = None
         plot: Any = None
         mymap: Any = None
         image: Any = None
+
+        # User-configured runtime
+        # TODO SLB can we consolidate this away?
         user_mapset: int = 0
         user_gset: int = 0
         user_levs: int = 0
         user_plot: int = 0
+
+        # Animation related
         _contour_session_open: bool = False
         _contour_animation_artists: list[Any] = field(default_factory=list)
         _contour_animation_map_feature_artists: list[Any] = field(
@@ -160,15 +201,20 @@ class pvars:
 
     @dataclass
     class OutputState:
-        global_viewer: str = "display"
-        viewer: Any = "display"
+        # Display and file related
         file: Any = None
+        viewer: Any = "display"
+        global_viewer: str = "display"  # TODO SLB is this required?
         dpi: Any = None
         tight: bool = False
+
+        # Time axis spacing
         tspace_year: Any = None
         tspace_month: Any = None
         tspace_day: Any = None
         tspace_hour: Any = None
+
+        # TeX configuration
         use_tex: bool = False
         font_family: Any = field(
             default_factory=lambda: matplotlib.rcParamsDefault[
@@ -470,18 +516,18 @@ def setvars(**kwargs: Any) -> None:
               ``legend_frame_face_color``
         - configure colour scales and contour levels:
             - ``cs_uniform``, ``level_spacing``
-        - configure time-axis spacing:
+        - configure time axis spacing:
             - ``tspace_year``, ``tspace_month``, ``tspace_day``,
               ``tspace_hour``
         - configure LaTeX rendering and fonts:
             - ``use_tex``, ``font_family``
 
     Args:
-        file: Output file name. Default is ``None``.
+        file: Output file name. Default is ``None`` TODO.
         viewer: Plot viewer. Default is ``"display"`` (ImageMagick
             display program). Use ``"matplotlib"`` to display the
             figure using Matplotlib.
-        dpi: Dots per inch setting. Default is ``None``.
+        dpi: Dots per inch setting. Default is ``None``. TODO
         tight: Whether to remove whitespace around the plot.
             Default is ``False``.
 
