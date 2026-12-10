@@ -663,19 +663,20 @@ def setvars(**kwargs: Any) -> None:
         and therefore also affects plots created outside cf-plot.
 
     """
+    for set_var in kwargs:
+        if set_var not in setvars_defaults:
+            raise ValueError(
+                f"Unrecognised keyword argument for setvars. Got: '{set_var}'."
+            )
+
     for def_var, def_value in setvars_defaults.items():
-        # Important! Must ensure mutable defaults are not modified
+        # Must ensure mutable defaults are not modified by copying these
         if isinstance(def_value, (list, dict, set)):
             def_value = def_value.copy()
 
         setattr(plotvars, def_var, def_value)
 
     for set_var, set_value in kwargs.items():
-        if set_var not in setvars_defaults:
-            raise ValueError(
-                f"Unrecognised keyword argument for setvars. Got: '{set_var}'."
-            )
-
         setattr(plotvars, set_var, set_value)
 
     if "grid" not in kwargs and (
