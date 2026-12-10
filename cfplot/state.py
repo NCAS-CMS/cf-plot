@@ -663,6 +663,10 @@ def setvars(**kwargs: Any) -> None:
 
     """
     for def_var, def_value in setvars_defaults.items():
+        # Important! Must ensure mutable defaults are not modified
+        if isinstance(def_value, (list, dict, set)):
+            def_value = def_value.copy()
+
         setattr(plotvars, def_var, def_value)
 
     for set_var, set_value in kwargs.items():
