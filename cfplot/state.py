@@ -423,6 +423,7 @@ _SETVARS_KEYS = [
     "text_fontsize",
     "axis_label_fontsize",
     "colorbar_fontsize",
+    "title",
     "title_fontsize",
     "master_title_fontsize",
     "legend_text_size",
