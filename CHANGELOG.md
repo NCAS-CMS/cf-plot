@@ -19,6 +19,9 @@ Unreleased development version
 
 #### Version `3.7.0`, released ???
 
+* New keywords to `setvars` to enable and to configure LaTeX rendering
+  and font configuration for plots: `use_tex` and `font_family`
+  (https://github.com/NCAS-CMS/cf-plot/issues/180)
 * Add module-wide logging, configurable with a new `cfp.log_level`
   function, for global verbosity control, to replace all `verbose`
   keywords to functions which have been deprecated
