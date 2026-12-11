@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import logging
 import os
+import shutil
 import sys
 from dataclasses import MISSING, dataclass, field
 from dataclasses import fields as dc_fields
@@ -479,6 +480,18 @@ if sys.platform == "darwin":
     plotvars.viewer = "matplotlib"
 
 
+def _check_latex():
+    """Check that a LaTeX installation is available."""
+    if shutil.which("latex") is None:
+        raise RuntimeError(
+            "LaTeX rendering requested (use_tex=True), but no LaTeX "
+            "installation could be found. Install a LaTeX distribution "
+            "and ensure that the 'latex' executable is available on "
+            "your PATH, or disable LaTeX rendering with "
+            "cfp.setvars(use_tex=False)."
+        )
+
+
 def setvars(**kwargs: Any) -> None:
     """Set plotting variables and their defaults.
 
@@ -668,6 +681,10 @@ def setvars(**kwargs: Any) -> None:
             raise ValueError(
                 f"Unrecognised keyword argument for setvars. Got: '{set_var}'."
             )
+
+    # Check that TeX is available locally if the user has requested to use it
+    if "use_tex" in kwargs:
+        _check_latex()
 
     for def_var, def_value in setvars_defaults.items():
         # Must ensure mutable defaults are not modified by copying these
