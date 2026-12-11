@@ -9,6 +9,7 @@ from __future__ import annotations
 import functools
 import logging
 import os
+import re
 import warnings
 from copy import deepcopy
 from typing import Any
@@ -997,42 +998,51 @@ def compute_xy_ticks(
 # ---------------------------------------------------------------------------
 # CF field extraction helpers
 # ---------------------------------------------------------------------------
+def _supscr(text: str, usetex: bool = False) -> str:
+    """Format superscript notation in units strings.
 
+    Recognises ``**`` and ``^`` as superscript indicators, as well as
+    common shorthand unit representations such as ``m2``, ``m-2`` and
+    ``s-1``.
 
-def _supscr(text: str) -> str:
-    """Format superscript notation for units strings (``**`` and ``^``)."""
-    tform = ""
-    sup = 0
-    for i in text:
-        if i == "^":
-            sup = 2
-        if i == "*":
-            sup = sup + 1
-        if sup == 0:
-            tform = tform + i
-        if sup == 1:
-            if i not in "*":
-                tform = tform + "*" + i
-                sup = 0
-        if sup == 3:
-            if i in "-0123456789":
-                tform = tform + i
-            else:
-                tform = tform + "}$" + i
-                sup = 0
-        if sup == 2:
-            tform = tform + "$^{"
-            sup = 3
-    if sup == 3:
-        tform = tform + "}$"
+    Args:
+        text: The units string to format.
+        usetex: If True, format superscripts using LaTeX-compatible
+            ``\\ensuremath`` notation. Otherwise, use Matplotlib
+            mathtext notation.
 
-    tform = tform.replace("m2", "m$^{2}$")
-    tform = tform.replace("m3", "m$^{3}$")
-    tform = tform.replace("m-2", "m$^{-2}$")
-    tform = tform.replace("m-3", "m$^{-3}$")
-    tform = tform.replace("s-1", "s$^{-1}$")
-    tform = tform.replace("s-2", "s$^{-2}$")
-    return tform
+    Returns:
+        The formatted units string.
+    """
+
+    def superscript(exponent):
+        if usetex:
+            return rf"\ensuremath{{^{{{exponent}}}}}"
+
+        return rf"$^{{{exponent}}}$"
+
+    # Explicit superscript notation: **2, ^2, ^{-2}, etc.
+    text = re.sub(
+        r"(?:\*\*|\^)\s*\{?(-?\d+)\}?",
+        lambda m: superscript(m.group(1)),
+        text,
+    )
+
+    # Common shorthand unit representations.
+    for unit, exponent in (
+        ("m", "2"),
+        ("m", "3"),
+        ("m", "-2"),
+        ("m", "-3"),
+        ("s", "-1"),
+        ("s", "-2"),
+    ):
+        text = text.replace(
+            unit + exponent,
+            unit + superscript(exponent),
+        )
+
+    return text
 
 
 def cf_var_name(field: Any, dim: str) -> str:
