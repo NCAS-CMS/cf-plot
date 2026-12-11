@@ -937,7 +937,56 @@ def test_example_nemo_1():
 
 
 @pytest.mark.integration
-def test_example_45_all_titles():
+def test_45_example_latex(ggap_file):
+    """Test Example 45: subplots with LaTeX labelling."""
+    if not (DATA_DIR / "ggap.nc").exists():
+        pytest.skip(f"Missing test data: {DATA_DIR / 'ggap.nc'}")
+
+    u = ggap_file["eastward_wind"]
+    v = ggap_file["northward_wind"]
+    div = cf.div_xy(u, v, x_wrap=True, radius="earth")
+    curl = cf.curl_xy(u, v, x_wrap=True, radius="earth")
+
+    # NOTE WELL: must not use _configure_example_output("45") here until
+    # we set up a means to use setvars without resetting other config.,
+    # else it resets the viewer so the actual plot doesn't (all) get
+    # plotted on and associated with the test file to compare to.
+    fname = str(TEST_GEN_DIR / "gen_fig_45.png")
+
+    cfp.setvars(
+        file=fname,
+        viewer="matplotlib",
+        use_tex=True,
+    )
+
+    print(div.construct("Z").data.array)
+
+    cfp.cscale("cmp_b2r")
+    cfp.gopen(columns=2)
+
+    cfp.gpos(1)
+    cfp.con(
+        div.subspace(Z=100),
+        colorbar_title=r"Horizontal divergence of the wind",
+        title="Divergence",
+        lines=False,
+    )
+
+    cfp.gpos(2)
+    cfp.con(
+        curl.subspace(Z=100),
+        colorbar_title=r"Horizontal curl of the wind",
+        title="Curl",
+        lines=False,
+    )
+
+    cfp.gclose()
+
+    _assert_reference_match("45")
+
+
+@pytest.mark.integration
+def test_example_proj_titles():
     """Test Example 45: titles across the projections.
 
     Tests whether titles fit across the possible supported projections
@@ -954,7 +1003,7 @@ def test_example_45_all_titles():
     f = cf.read(str(DATA_DIR / "tas_A1.nc"))[0]
     g = f.subspace(time=15)
 
-    _configure_example_output("45titles")
+    _configure_example_output("proj_titles")
 
     cfp.gopen(rows=3, columns=3, bottom=0.2)
 
@@ -985,11 +1034,11 @@ def test_example_45_all_titles():
 
     cfp.gclose()
 
-    _assert_reference_match("45titles")
+    _assert_reference_match("proj_titles")
 
 
 @pytest.mark.integration
-def test_example_46_uk_euro_proj_titles():
+def test_example_uk_euro_proj_titles():
     """Test Example 45: test title for the UKCP, OSGB and EuroPP projections.
 
     Tests whether titles fit on the special cases of the three Euro/UK
