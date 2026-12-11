@@ -939,6 +939,11 @@ def test_example_nemo_1():
 @pytest.mark.integration
 def test_45_example_latex(ggap_file):
     """Test Example 45: subplots with LaTeX labelling."""
+    if shutil.which("latex") is None:
+        pytest.skip(
+            "LaTeX is required for this test which uses 'use_tex=True'"
+        )
+
     if not (DATA_DIR / "ggap.nc").exists():
         pytest.skip(f"Missing test data: {DATA_DIR / 'ggap.nc'}")
 
