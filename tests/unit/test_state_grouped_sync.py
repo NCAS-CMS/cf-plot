@@ -1,6 +1,10 @@
+from unittest.mock import patch
+
 import matplotlib
+import pytest
 
 import cfplot as cfp
+from cfplot.state import _check_latex
 
 
 def teardown_function():
@@ -85,3 +89,16 @@ def test_setvars_tex_and_font_family_defaults():
         matplotlib.rcParams["font.family"]
         == matplotlib.rcParamsDefault["font.family"]
     )
+
+
+def test_check_latex_available():
+    """Test that an available LaTeX executable passes validation."""
+    with patch("cfplot.state.shutil.which", return_value="/usr/bin/latex"):
+        _check_latex()
+
+
+def test_check_latex_missing():
+    """Test that missing LaTeX raises an informative error."""
+    with patch("cfplot.state.shutil.which", return_value=None):
+        with pytest.raises(RuntimeError, match="LaTeX rendering requested"):
+            _check_latex()
