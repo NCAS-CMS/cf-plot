@@ -944,8 +944,11 @@ def test_45_example_latex(ggap_file):
 
     u = ggap_file["eastward_wind"]
     v = ggap_file["northward_wind"]
+
     div = cf.div_xy(u, v, x_wrap=True, radius="earth")
     curl = cf.curl_xy(u, v, x_wrap=True, radius="earth")
+
+    z_value = 200  # chosen Z value to plot the div and curl of
 
     # NOTE WELL: must not use _configure_example_output("45") here until
     # we set up a means to use setvars without resetting other config.,
@@ -957,27 +960,47 @@ def test_45_example_latex(ggap_file):
         file=fname,
         viewer="matplotlib",
         use_tex=True,
+        # Make font sizes larger than usual to make the symbols stand out
+        text_fontsize=20,
+        title_fontsize=30,
     )
 
-    print(div.construct("Z").data.array)
-
     cfp.cscale("cmp_b2r")
-    cfp.gopen(columns=2)
+
+    cfp.gopen(rows=2, orientation="portrait")
 
     cfp.gpos(1)
     cfp.con(
-        div.subspace(Z=100),
-        colorbar_title=r"Horizontal divergence of the wind",
-        title="Divergence",
+        div.subspace(Z=z_value),
         lines=False,
+        colorbar_title=(r"$\nabla_h \cdot \mathbf{V}_h$ ($\mathrm{s}^{-1}$)"),
+        title=(
+            r"Wind horizontal divergence,"
+            "\n"
+            rf"$\nabla_h \cdot \mathbf{{V}}_h$ "
+            rf"at $p = {z_value}\;\mathrm{{mbar}}$"
+        ),
+        colorbar_fontsize=20,
     )
 
     cfp.gpos(2)
+
+    # This time set the number of colours below and above the midpoint to
+    # move the centre (white colour) close to zero, for more comparable
+    # midpoint of colour scales across the two plots shown adjacently.
+    cfp.cscale("cmp_b2r", below=9, above=6)
     cfp.con(
-        curl.subspace(Z=100),
-        colorbar_title=r"Horizontal curl of the wind",
-        title="Curl",
+        curl.subspace(Z=z_value),
         lines=False,
+        colorbar_title=(
+            r"$\zeta = (\nabla_h \times \mathbf{V}_h)"
+            r"\cdot \mathbf{k}$ ($\mathrm{s}^{-1}$)"
+        ),
+        title=(
+            r"Wind relative vorticity, "
+            rf"$\zeta$ at $p = {z_value}\;\mathrm{{mbar}}$"
+        ),
+        colorbar_fontsize=20,
     )
 
     cfp.gclose()
