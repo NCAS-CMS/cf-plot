@@ -45,7 +45,9 @@ Configuration related
    cfplot.axes_plot
    cfplot.cscale
    cfplot.gset
+   cfplot.gvals
    cfplot.levs
+   cfplot.mapaxis
    cfplot.mapset
    cfplot.plotvars
    cfplot.reset
