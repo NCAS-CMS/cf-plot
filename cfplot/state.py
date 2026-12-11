@@ -498,8 +498,7 @@ def setvars(**kwargs: Any) -> None:
     Set plotting configuration variables to their default values, with
     optional overrides supplied as keyword arguments.
 
-    Parameter breakdown (see below for full detail). The following
-    parameters:
+    Parameter breakdown (see below for full detail). The following parameters:
         - configure plot output:
             - ``file``, ``viewer``, ``dpi``, ``tight``
         - configure land, ocean and lake features:
