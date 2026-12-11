@@ -1,12 +1,12 @@
-.. _example19a:
+.. _example45:
 
-Example 19a: Multiple plots
----------------------------
+Example 45: LaTeX typesetting
+-----------------------------
 
 
 .. code-block:: python
    :caption: Making a pair of plots with (enlarged) LaTeX mathematical
-             typesetting for titles
+             typesetting in the titles
 
    fl = cf.read("cfplot_data/ggap.nc")
    u = fl.select_by_identity("eastward_wind")[0]
