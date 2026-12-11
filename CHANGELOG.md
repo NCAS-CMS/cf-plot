@@ -22,6 +22,8 @@ Unreleased development version
 * New keywords to `setvars` to enable and to configure LaTeX rendering
   and font configuration for plots: `use_tex` and `font_family`
   (https://github.com/NCAS-CMS/cf-plot/issues/180)
+* Apply proper mathematical formatting for scale factors in colour bar
+  labels (https://github.com/NCAS-CMS/cf-plot/issues/186)
 * Add module-wide logging, configurable with a new `cfp.log_level`
   function, for global verbosity control, to replace all `verbose`
   keywords to functions which have been deprecated
