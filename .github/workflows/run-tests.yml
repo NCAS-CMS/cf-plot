@@ -1,4 +1,3 @@
-
 # A GitHub Action to run the cf-plot test suite after PR events on main.
 name: Run all testing excluding image comparison aspect
 
@@ -54,6 +53,36 @@ jobs:
           activate-environment: cf-latest
           python-version: ${{ matrix.python-version }}
           channels: ncas, conda-forge
+
+      # Install system dependencies for external LaTeX rendering.
+      - name: Install LaTeX dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            dvipng \
+            cm-super \
+            texlive-fonts-recommended \
+            texlive-latex-base \
+            texlive-latex-extra \
+            texlive-latex-recommended
+
+      - name: Check LaTeX installation
+        run: |
+          latex --version
+          dvipng --version
+
+      # Report the configured environment.
+      - name: Check conda and pip config
+        shell: bash -l {0}
+        run: |
+          echo "*Conda report:*"
+          conda info
+          conda list
+          conda config --show-sources
+          conda config --show
+          echo "*Pip report:*"
+          pip --version
+          pip list
 
       # Report the configured environment.
       - name: Check conda and pip config
@@ -184,7 +213,9 @@ jobs:
       - name: Run test suite
         shell: bash -l {0}
         working-directory: ${{ github.workspace }}/main
-        run: pytest tests --skip-image-comparison
+        # In this case skip the test requiring LaTeX availability - we set this
+        # up for the Linux case only.
+        run: pytest tests --skip-image-comparison  -k "not test_45_example_latex"
 
       - name: Notify about a completed run
         run: |

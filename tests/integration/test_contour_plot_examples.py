@@ -937,7 +937,84 @@ def test_example_nemo_1():
 
 
 @pytest.mark.integration
-def test_example_45_all_titles():
+def test_45_example_latex(ggap_file):
+    """Test Example 45: subplots with LaTeX labelling."""
+    if shutil.which("latex") is None:
+        pytest.skip(
+            "LaTeX is required for this test which uses 'use_tex=True'"
+        )
+
+    if not (DATA_DIR / "ggap.nc").exists():
+        pytest.skip(f"Missing test data: {DATA_DIR / 'ggap.nc'}")
+
+    u = ggap_file["eastward_wind"]
+    v = ggap_file["northward_wind"]
+
+    div = cf.div_xy(u, v, x_wrap=True, radius="earth")
+    curl = cf.curl_xy(u, v, x_wrap=True, radius="earth")
+
+    z_value = 200  # chosen Z value to plot the div and curl of
+
+    # NOTE WELL: must not use _configure_example_output("45") here until
+    # we set up a means to use setvars without resetting other config.,
+    # else it resets the viewer so the actual plot doesn't (all) get
+    # plotted on and associated with the test file to compare to.
+    fname = str(TEST_GEN_DIR / "gen_fig_45.png")
+
+    cfp.setvars(
+        file=fname,
+        viewer="matplotlib",
+        use_tex=True,
+        # Make font sizes larger than usual to make the symbols stand out
+        text_fontsize=20,
+        title_fontsize=30,
+    )
+
+    cfp.cscale("cmp_b2r")
+
+    cfp.gopen(rows=2, orientation="portrait")
+
+    cfp.gpos(1)
+    cfp.con(
+        div.subspace(Z=z_value),
+        lines=False,
+        colorbar_title=(r"$\nabla_h \cdot \mathbf{V}_h$ ($\mathrm{s}^{-1}$)"),
+        title=(
+            r"Wind horizontal divergence,"
+            "\n"
+            rf"$\nabla_h \cdot \mathbf{{V}}_h$ "
+            rf"at $p = {z_value}\;\mathrm{{mbar}}$"
+        ),
+        colorbar_fontsize=20,
+    )
+
+    cfp.gpos(2)
+
+    # This time set the number of colours below and above the midpoint to
+    # move the centre (white colour) close to zero, for more comparable
+    # midpoint of colour scales across the two plots shown adjacently.
+    cfp.cscale("cmp_b2r", below=9, above=6)
+    cfp.con(
+        curl.subspace(Z=z_value),
+        lines=False,
+        colorbar_title=(
+            r"$\zeta = (\nabla_h \times \mathbf{V}_h)"
+            r"\cdot \mathbf{k}$ ($\mathrm{s}^{-1}$)"
+        ),
+        title=(
+            r"Wind relative vorticity, "
+            rf"$\zeta$ at $p = {z_value}\;\mathrm{{mbar}}$"
+        ),
+        colorbar_fontsize=20,
+    )
+
+    cfp.gclose()
+
+    _assert_reference_match("45")
+
+
+@pytest.mark.integration
+def test_example_proj_titles():
     """Test Example 45: titles across the projections.
 
     Tests whether titles fit across the possible supported projections
@@ -954,7 +1031,7 @@ def test_example_45_all_titles():
     f = cf.read(str(DATA_DIR / "tas_A1.nc"))[0]
     g = f.subspace(time=15)
 
-    _configure_example_output("45titles")
+    _configure_example_output("proj_titles")
 
     cfp.gopen(rows=3, columns=3, bottom=0.2)
 
@@ -985,11 +1062,11 @@ def test_example_45_all_titles():
 
     cfp.gclose()
 
-    _assert_reference_match("45titles")
+    _assert_reference_match("proj_titles")
 
 
 @pytest.mark.integration
-def test_example_46_uk_euro_proj_titles():
+def test_example_uk_euro_proj_titles():
     """Test Example 45: test title for the UKCP, OSGB and EuroPP projections.
 
     Tests whether titles fit on the special cases of the three Euro/UK

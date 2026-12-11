@@ -1917,7 +1917,10 @@ def _render_with_new_xy(
 
     colorbar_title = kwargs.get("colorbar_title", data.colorbar_title)
     if mult != 0:
-        colorbar_title = f"{colorbar_title} *10^{{{mult}}}"
+        # Note this formatting optimises for both use_tex set to True
+        # and False i.e. produces conventional mathematical typography with
+        # both default matplotlib mathtex and (True case) proper LaTeX support.
+        colorbar_title = rf"{colorbar_title} " rf"$\,\times 10^{{{mult}}}$"
 
     resolved_title = _resolve_animation_title(
         f=f,

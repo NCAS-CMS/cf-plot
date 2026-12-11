@@ -1,8 +1,10 @@
+from unittest.mock import patch
+
+import matplotlib
+import pytest
+
 import cfplot as cfp
-
-
-def setup_function():
-    cfp.reset()
+from cfplot.state import _check_latex
 
 
 def teardown_function():
@@ -60,3 +62,45 @@ def test_levs_updates_grouped_scale_state():
     assert cfp.plotvars.scale.levels_step is None
     assert cfp.plotvars.scale.norm is None
     assert cfp.plotvars.runtime.user_levs == 0
+
+
+def test_setvars_tex_and_font_family():
+    with patch("cfplot.state._check_latex"):
+        cfp.setvars(use_tex=True, font_family="serif")
+
+    assert matplotlib.rcParams["text.usetex"] is True
+    assert matplotlib.rcParams["font.family"] == ["serif"]
+
+
+def test_setvars_font_family_list():
+    font_family = ["serif", "sans-serif"]
+
+    cfp.setvars(font_family=font_family)
+
+    assert matplotlib.rcParams["font.family"] == font_family
+
+
+def test_setvars_tex_and_font_family_defaults():
+    with patch("cfplot.state._check_latex"):
+        cfp.setvars(use_tex=True, font_family="serif")
+
+    cfp.setvars()
+
+    assert matplotlib.rcParams["text.usetex"] is False
+    assert (
+        matplotlib.rcParams["font.family"]
+        == matplotlib.rcParamsDefault["font.family"]
+    )
+
+
+def test_check_latex_available():
+    """Test that an available LaTeX executable passes validation."""
+    with patch("cfplot.state.shutil.which", return_value="/usr/bin/latex"):
+        _check_latex()
+
+
+def test_check_latex_missing():
+    """Test that missing LaTeX raises an informative error."""
+    with patch("cfplot.state.shutil.which", return_value=None):
+        with pytest.raises(RuntimeError, match="LaTeX rendering requested"):
+            _check_latex()

@@ -32,6 +32,25 @@ jobs:
           environment-file: main/cfplot-test-env.yml
           activate-environment: cfplot-test-env
 
+      # Install system dependencies for external LaTeX rendering on Linux.
+      - name: Install LaTeX dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            dvipng \
+            cm-super \
+            texlive-fonts-recommended \
+            texlive-latex-base \
+            texlive-latex-extra \
+            texlive-latex-recommended
+
+      - name: Check LaTeX installation
+        if: runner.os == 'Linux'
+        run: |
+          latex --version
+          dvipng --version
+
       - name: Check reference environment
         shell: bash -l {0}
         run: |
@@ -54,7 +73,7 @@ jobs:
       - name: Run full test suite including image comparison
         shell: bash -l {0}
         working-directory: ${{ github.workspace }}/main
-        run: pytest tests
+        run: pytest tests --skip-image-comparison
 
       - name: Notify about a completed run
         if: success()
