@@ -20,3 +20,4 @@ Plots by type/theme
    projections
    trajectories
    specific_models
+   typesetting

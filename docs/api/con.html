@@ -647,8 +647,6 @@ ptype. For <code class="docutils literal notranslate"><span class="pre">ptype</s
 <li><p><strong>animation_title_template</strong> -- Optional template used to construct
 per-frame titles. Available fields are <code class="docutils literal notranslate"><span class="pre">{title}</span></code>, <code class="docutils literal notranslate"><span class="pre">{frame}</span></code>
 and <code class="docutils literal notranslate"><span class="pre">{axis}</span></code>.</p></li>
-<li><p><strong>verbose</strong> -- Set to <code class="docutils literal notranslate"><span class="pre">1</span></code> to display a verbose listing of the operations
-performed by <code class="docutils literal notranslate"><span class="pre">con</span></code>.</p></li>
 <li><p><strong>axes</strong> -- If <code class="docutils literal notranslate"><span class="pre">True</span></code>, plot the x- and y-axes.</p></li>
 <li><p><strong>swap_axes</strong> -- If <code class="docutils literal notranslate"><span class="pre">True</span></code>, swap the plotted axes. Only valid for
 x, y, z versus t plots.</p></li>
@@ -762,6 +760,13 @@ The available options are:</p>
 </tbody>
 </table>
 </div>
+</p></li>
+<li><p><strong>arguments</strong> (<em>Deprecated</em>) -- <dl class="simple">
+<dt>verbose: Deprecated since version 3.7.0. Use logging</dt><dd><p>configuration via <code class="docutils literal notranslate"><span class="pre">cfp.log_level()</span></code> instead.
+Previously, set to <code class="docutils literal notranslate"><span class="pre">1</span></code> to display a verbose listing
+of the operations performed by <code class="docutils literal notranslate"><span class="pre">con</span></code>.</p>
+</dd>
+</dl>
 </p></li>
 </ul>
 </dd>

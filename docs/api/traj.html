@@ -536,8 +536,6 @@
 <li><p><strong>legend</strong> -- If <code class="docutils literal notranslate"><span class="pre">True</span></code>, plot markers in different colours according to
 a set of user-defined levels. Defaults to <code class="docutils literal notranslate"><span class="pre">False</span></code>.</p></li>
 <li><p><strong>zorder</strong> -- Plotting order. Defaults to <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
-<li><p><strong>verbose</strong> -- Set to <code class="docutils literal notranslate"><span class="pre">True</span></code> to display a verbose listing of the
-operations performed by <code class="docutils literal notranslate"><span class="pre">traj</span></code>. Defaults to <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
 <li><p><strong>defaults</strong> (<em>The following parameters override the corresponding</em>)</p></li>
 <li><p><strong>data</strong> (<em>derived from CF</em>)</p></li>
 <li><p><strong>title</strong> -- Plot title. Defaults to <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
@@ -581,6 +579,13 @@ defined using <code class="docutils literal notranslate"><span class="pre">cfp.l
 <li><p><strong>head_length</strong> -- Length of the vector arrowheads. Defaults to <code class="docutils literal notranslate"><span class="pre">2.0</span></code>.</p></li>
 <li><p><strong>fc</strong> -- Vector face colour. Defaults to <code class="docutils literal notranslate"><span class="pre">'k'</span></code>.</p></li>
 <li><p><strong>ec</strong> -- Vector edge colour. Defaults to <code class="docutils literal notranslate"><span class="pre">'k'</span></code>.</p></li>
+<li><p><strong>arguments</strong> (<em>Deprecated</em>) -- <dl class="simple">
+<dt>verbose: Deprecated since version 3.7.0. Use logging</dt><dd><p>configuration via <code class="docutils literal notranslate"><span class="pre">cfp.log_level()</span></code> instead.
+Previously, set to <code class="docutils literal notranslate"><span class="pre">1</span></code> to display a verbose listing
+of the operations performed by <code class="docutils literal notranslate"><span class="pre">traj</span></code>.</p>
+</dd>
+</dl>
+</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
