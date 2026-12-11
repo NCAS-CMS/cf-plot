@@ -65,7 +65,8 @@ def test_levs_updates_grouped_scale_state():
 
 
 def test_setvars_tex_and_font_family():
-    cfp.setvars(use_tex=True, font_family="serif")
+    with patch("cfplot.state._check_latex"):
+        cfp.setvars(use_tex=True, font_family="serif")
 
     assert matplotlib.rcParams["text.usetex"] is True
     assert matplotlib.rcParams["font.family"] == ["serif"]
@@ -80,7 +81,8 @@ def test_setvars_font_family_list():
 
 
 def test_setvars_tex_and_font_family_defaults():
-    cfp.setvars(use_tex=True, font_family="serif")
+    with patch("cfplot.state._check_latex"):
+        cfp.setvars(use_tex=True, font_family="serif")
 
     cfp.setvars()
 
