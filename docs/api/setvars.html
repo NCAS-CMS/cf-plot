@@ -465,7 +465,244 @@
 <dl class="py function">
 <dt class="sig sig-object py" id="cfplot.setvars">
 <span class="sig-prename descclassname"><span class="pre">cfplot.</span></span><span class="sig-name descname"><span class="pre">setvars</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><span class="pre">Any</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="reference internal" href="../_modules/cfplot/state.html#setvars"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#cfplot.setvars" title="Link to this definition">#</a></dt>
-<dd><p>Set shared plotting variables from defaults plus explicit overrides.</p>
+<dd><p>Set plotting variables and their defaults.</p>
+<p>Set plotting configuration variables to their default values, with
+optional overrides supplied as keyword arguments.</p>
+<dl class="simple">
+<dt>Parameter breakdown (see below for full detail). The following parameters:</dt><dd><ul class="simple">
+<li><dl class="simple">
+<dt>configure plot output:</dt><dd><ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">file</span></code>, <code class="docutils literal notranslate"><span class="pre">viewer</span></code>, <code class="docutils literal notranslate"><span class="pre">dpi</span></code>, <code class="docutils literal notranslate"><span class="pre">tight</span></code></p></li>
+</ul>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt>configure land, ocean and lake features:</dt><dd><ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">land_color</span></code>, <code class="docutils literal notranslate"><span class="pre">ocean_color</span></code>, <code class="docutils literal notranslate"><span class="pre">lake_color</span></code>,
+<code class="docutils literal notranslate"><span class="pre">continent_color</span></code>, <code class="docutils literal notranslate"><span class="pre">continent_thickness</span></code>,
+<code class="docutils literal notranslate"><span class="pre">continent_linestyle</span></code></p></li>
+</ul>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt>configure general text appearance:</dt><dd><ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">text_fontsize</span></code>, <code class="docutils literal notranslate"><span class="pre">text_fontweight</span></code>, <code class="docutils literal notranslate"><span class="pre">fontweight</span></code></p></li>
+</ul>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt>configure colourbar text:</dt><dd><ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">colorbar_fontsize</span></code>, <code class="docutils literal notranslate"><span class="pre">colorbar_fontweight</span></code></p></li>
+</ul>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt>configure axis label appearance:</dt><dd><ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">axis_label_fontsize</span></code>, <code class="docutils literal notranslate"><span class="pre">axis_label_fontweight</span></code></p></li>
+</ul>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt>configure axes and tick labels:</dt><dd><ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">xtick_label_rotation</span></code>, <code class="docutils literal notranslate"><span class="pre">xtick_label_align</span></code>,
+<code class="docutils literal notranslate"><span class="pre">ytick_label_rotation</span></code>, <code class="docutils literal notranslate"><span class="pre">ytick_label_align</span></code>,
+<code class="docutils literal notranslate"><span class="pre">axis_width</span></code></p></li>
+</ul>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt>configure titles:</dt><dd><ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">title</span></code>, <code class="docutils literal notranslate"><span class="pre">title_fontsize</span></code>, <code class="docutils literal notranslate"><span class="pre">title_fontweight</span></code>,
+<code class="docutils literal notranslate"><span class="pre">master_title</span></code>, <code class="docutils literal notranslate"><span class="pre">master_title_fontsize</span></code>,
+<code class="docutils literal notranslate"><span class="pre">master_title_fontweight</span></code>, <code class="docutils literal notranslate"><span class="pre">master_title_location</span></code></p></li>
+</ul>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt>configure legends:</dt><dd><ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">legend_text_weight</span></code>, <code class="docutils literal notranslate"><span class="pre">legend_frame</span></code>,
+<code class="docutils literal notranslate"><span class="pre">legend_frame_edge_color</span></code>, <code class="docutils literal notranslate"><span class="pre">legend_frame_face_color</span></code></p></li>
+</ul>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt>configure grid appearance:</dt><dd><ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">grid</span></code>, <code class="docutils literal notranslate"><span class="pre">grid_x_spacing</span></code>, <code class="docutils literal notranslate"><span class="pre">grid_y_spacing</span></code>,
+<code class="docutils literal notranslate"><span class="pre">grid_zorder</span></code>, <code class="docutils literal notranslate"><span class="pre">grid_colour</span></code>, <code class="docutils literal notranslate"><span class="pre">grid_linestyle</span></code>,
+<code class="docutils literal notranslate"><span class="pre">grid_thickness</span></code></p></li>
+</ul>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt>configure other decoration:</dt><dd><ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">legend_text_size</span></code>, <code class="docutils literal notranslate"><span class="pre">feature_zorder</span></code>, <code class="docutils literal notranslate"><span class="pre">degsym</span></code></p></li>
+</ul>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt>configure colour scales and contour levels:</dt><dd><ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">level_spacing</span></code>, <code class="docutils literal notranslate"><span class="pre">cs_uniform</span></code></p></li>
+</ul>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt>configure time axis spacing:</dt><dd><ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">tspace_year</span></code>, <code class="docutils literal notranslate"><span class="pre">tspace_month</span></code>, <code class="docutils literal notranslate"><span class="pre">tspace_day</span></code>,
+<code class="docutils literal notranslate"><span class="pre">tspace_hour</span></code></p></li>
+</ul>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt>configure rotated grids:</dt><dd><ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">rotated_grid_spacing</span></code>, <code class="docutils literal notranslate"><span class="pre">rotated_deg_spacing</span></code>,
+<code class="docutils literal notranslate"><span class="pre">rotated_continents</span></code>, <code class="docutils literal notranslate"><span class="pre">rotated_grid</span></code>,
+<code class="docutils literal notranslate"><span class="pre">rotated_grid_thickness</span></code>, <code class="docutils literal notranslate"><span class="pre">rotated_labels</span></code></p></li>
+</ul>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt>configure LaTeX rendering and fonts:</dt><dd><ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">use_tex</span></code>, <code class="docutils literal notranslate"><span class="pre">font_family</span></code></p></li>
+</ul>
+</dd>
+</dl>
+</li>
+</ul>
+</dd>
+</dl>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>file</strong> -- Output file name. Default is <code class="docutils literal notranslate"><span class="pre">None</span></code> which results in a
+default file of name 'cfplot.png'.</p></li>
+<li><p><strong>viewer</strong> -- Plot viewer. Default is <code class="docutils literal notranslate"><span class="pre">&quot;display&quot;</span></code> (ImageMagick
+display program). Use <code class="docutils literal notranslate"><span class="pre">&quot;matplotlib&quot;</span></code> to display the
+figure using Matplotlib.</p></li>
+<li><p><strong>dpi</strong> -- Resolution in dots per inch. Defaults
+to <code class="docutils literal notranslate"><span class="pre">None</span></code> which defers to the matplotlib default value
+(normally <code class="docutils literal notranslate"><span class="pre">100.0</span></code>, see <a class="reference external" href="https://matplotlib.org/stable/users/explain/customizing.html#customizing" title="(in Matplotlib v3.11.2)"><span class="xref std std-ref">matplotlib configuration</span></a> and the
+<a class="reference external" href="https://matplotlib.org/stable/users/explain/configuration.html#figure">Matplotlib figure.dpi configuration</a>).</p></li>
+<li><p><strong>tight</strong> -- Whether to remove whitespace around the plot.
+Default is <code class="docutils literal notranslate"><span class="pre">False</span></code>.</p></li>
+<li><p><strong>land_color</strong> -- Land colour. Default is <code class="docutils literal notranslate"><span class="pre">None</span></code> for no colour.</p></li>
+<li><p><strong>ocean_color</strong> -- Ocean colour. Default is <code class="docutils literal notranslate"><span class="pre">None</span></code> for no colour.</p></li>
+<li><p><strong>lake_color</strong> -- Lake colour. Default is <code class="docutils literal notranslate"><span class="pre">None</span></code> for no colour.</p></li>
+<li><p><strong>continent_color</strong> -- Continent colour. Default is <code class="docutils literal notranslate"><span class="pre">&quot;k&quot;</span></code> (black).</p></li>
+<li><p><strong>continent_thickness</strong> -- Continent line thickness. Default is <code class="docutils literal notranslate"><span class="pre">1.5</span></code>.</p></li>
+<li><p><strong>continent_linestyle</strong> -- Continent line style. Default is <code class="docutils literal notranslate"><span class="pre">&quot;solid&quot;</span></code>.</p></li>
+<li><p><strong>text_fontsize</strong> -- Text font size. Default is <code class="docutils literal notranslate"><span class="pre">11</span></code>.</p></li>
+<li><p><strong>text_fontweight</strong> -- Text font weight. Default is <code class="docutils literal notranslate"><span class="pre">&quot;normal&quot;</span></code>.</p></li>
+<li><p><strong>fontweight</strong> -- General font weight. Default is <code class="docutils literal notranslate"><span class="pre">&quot;normal&quot;</span></code>.</p></li>
+<li><p><strong>colorbar_fontsize</strong> -- Colorbar text size. Default is <code class="docutils literal notranslate"><span class="pre">11</span></code>.</p></li>
+<li><p><strong>colorbar_fontweight</strong> -- Colorbar font weight. Default is <code class="docutils literal notranslate"><span class="pre">&quot;normal&quot;</span></code>.</p></li>
+<li><p><strong>axis_label_fontsize</strong> -- Axis label font size. Default is <code class="docutils literal notranslate"><span class="pre">11</span></code>.</p></li>
+<li><p><strong>axis_label_fontweight</strong> -- Axis label font weight. Default is
+<code class="docutils literal notranslate"><span class="pre">&quot;normal</span></code>.</p></li>
+<li><p><strong>xtick_label_rotation</strong> -- Rotation of x-axis tick labels.
+Default is <code class="docutils literal notranslate"><span class="pre">0</span></code>.</p></li>
+<li><p><strong>xtick_label_align</strong> -- Alignment of x-axis tick labels.
+Default is <code class="docutils literal notranslate"><span class="pre">&quot;center&quot;</span></code>.</p></li>
+<li><p><strong>ytick_label_rotation</strong> -- Rotation of y-axis tick labels.
+Default is <code class="docutils literal notranslate"><span class="pre">0</span></code>.</p></li>
+<li><p><strong>ytick_label_align</strong> -- Alignment of y-axis tick labels.
+Default is <code class="docutils literal notranslate"><span class="pre">&quot;right&quot;</span></code>.</p></li>
+<li><p><strong>axis_width</strong> -- Width of the axes lines, in points. Default is
+<code class="docutils literal notranslate"><span class="pre">None</span></code> which uses Matplotlib's default of <code class="docutils literal notranslate"><span class="pre">0.8</span></code>.</p></li>
+<li><p><strong>title</strong> -- Title text. Default is <code class="docutils literal notranslate"><span class="pre">None</span></code> for no title.</p></li>
+<li><p><strong>title_fontsize</strong> -- Title font size. Default is <code class="docutils literal notranslate"><span class="pre">15</span></code>.</p></li>
+<li><p><strong>title_fontweight</strong> -- Title font weight. Default is <code class="docutils literal notranslate"><span class="pre">&quot;normal&quot;</span></code>.</p></li>
+<li><p><strong>master_title</strong> -- Master title text. Default is <code class="docutils literal notranslate"><span class="pre">None</span></code> for no
+master title.</p></li>
+<li><p><strong>master_title_fontsize</strong> -- Master title font size. Default is <code class="docutils literal notranslate"><span class="pre">30</span></code>.</p></li>
+<li><p><strong>master_title_fontweight</strong> -- Master title font weight. Default is
+<code class="docutils literal notranslate"><span class="pre">&quot;normal&quot;</span></code>.</p></li>
+<li><p><strong>master_title_location</strong> -- Master title location. Default is
+<code class="docutils literal notranslate"><span class="pre">[0.5,</span> <span class="pre">0.95]</span></code>.</p></li>
+<li><p><strong>legend_text_weight</strong> -- Legend text weight. Default is <code class="docutils literal notranslate"><span class="pre">&quot;normal&quot;</span></code>.</p></li>
+<li><p><strong>legend_frame</strong> -- Whether to draw a frame around a line plot legend.
+Default is <code class="docutils literal notranslate"><span class="pre">True</span></code>.</p></li>
+<li><p><strong>legend_frame_edge_color</strong> -- Colour of the legend frame.
+Default is <code class="docutils literal notranslate"><span class="pre">&quot;k&quot;</span></code> (black).</p></li>
+<li><p><strong>legend_frame_face_color</strong> -- Colour of the legend background.
+Default is <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></li>
+<li><p><strong>grid</strong> -- Whether to draw a grid. Default is <code class="docutils literal notranslate"><span class="pre">False</span></code> for no grid.</p></li>
+<li><p><strong>grid_x_spacing</strong> -- Grid longitude spacing in degrees. Default is <code class="docutils literal notranslate"><span class="pre">60</span></code>.</p></li>
+<li><p><strong>grid_y_spacing</strong> -- Grid latitude spacing in degrees. Default is <code class="docutils literal notranslate"><span class="pre">30</span></code>.</p></li>
+<li><p><strong>grid_zorder</strong> -- Plotting order for grid lines. Default is <code class="docutils literal notranslate"><span class="pre">100</span></code>.</p></li>
+<li><p><strong>grid_colour</strong> -- Grid colour. Default is <code class="docutils literal notranslate"><span class="pre">&quot;k&quot;</span></code> (black).</p></li>
+<li><p><strong>grid_linestyle</strong> -- Grid line style. Default is <code class="docutils literal notranslate"><span class="pre">&quot;--&quot;</span></code>.</p></li>
+<li><p><strong>grid_thickness</strong> -- Grid line thickness. Default is <code class="docutils literal notranslate"><span class="pre">1.0</span></code>.</p></li>
+<li><p><strong>legend_text_size</strong> -- Legend text size. Default is <code class="docutils literal notranslate"><span class="pre">11</span></code>.</p></li>
+<li><p><strong>feature_zorder</strong> -- Plotting z-order for land, ocean and lake features.
+Default is 999, which is so high a value as to be almost
+always foregrounded.</p></li>
+<li><p><strong>degsym</strong> -- Whether to add degree symbols to longitude and latitude
+axis labels. Default is <code class="docutils literal notranslate"><span class="pre">False</span></code> to not add these.</p></li>
+<li><p><strong>level_spacing</strong> -- Default contour level spacing. Options are
+<code class="docutils literal notranslate"><span class="pre">&quot;linear&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;log&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;loglike&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;outlier&quot;</span></code>
+and <code class="docutils literal notranslate"><span class="pre">&quot;inspect&quot;</span></code>. Default is <code class="docutils literal notranslate"><span class="pre">None</span></code> which takes the
+&quot;linear&quot; value.</p></li>
+<li><p><strong>cs_uniform</strong> -- Whether to use a uniform differential colour scale.
+Default is <code class="docutils literal notranslate"><span class="pre">True</span></code> to use such a scale.</p></li>
+<li><p><strong>tspace_year</strong> -- Time axis spacing in years. Default is <code class="docutils literal notranslate"><span class="pre">None</span></code>
+which results in auto-calculation to produce a
+balanced spacing based on the relevant time axes of the
+input data.</p></li>
+<li><p><strong>tspace_month</strong> -- Time axis spacing in months. Default is <code class="docutils literal notranslate"><span class="pre">None</span></code>
+which results in auto-calculation to produce a
+balanced spacing based on the relevant time axes of the
+input data.</p></li>
+<li><p><strong>tspace_day</strong> -- Time axis spacing in days. Default is <code class="docutils literal notranslate"><span class="pre">None</span></code>
+which results in auto-calculation to produce a
+balanced spacing based on the relevant time axes of the
+input data.</p></li>
+<li><p><strong>tspace_hour</strong> -- Time axis spacing in hours. Default is <code class="docutils literal notranslate"><span class="pre">None</span></code>
+which results in auto-calculation to produce a
+balanced spacing based on the relevant time axes of the
+input data.</p></li>
+<li><p><strong>rotated_grid_spacing</strong> -- Rotated grid spacing in degrees.
+Default is <code class="docutils literal notranslate"><span class="pre">10</span></code>.</p></li>
+<li><p><strong>rotated_deg_spacing</strong> -- Spacing between rotated graticule dots in
+degrees. Default is <code class="docutils literal notranslate"><span class="pre">0.75</span></code>.</p></li>
+<li><p><strong>rotated_continents</strong> -- Whether to draw rotated continents.
+Default is <code class="docutils literal notranslate"><span class="pre">True</span></code> to draw these.</p></li>
+<li><p><strong>rotated_grid</strong> -- Whether to draw the rotated grid. Default is
+<code class="docutils literal notranslate"><span class="pre">True</span></code> to draw this.</p></li>
+<li><p><strong>rotated_grid_thickness</strong> -- Rotated longitude and latitude line
+thickness. Default is <code class="docutils literal notranslate"><span class="pre">1.0</span></code>.</p></li>
+<li><p><strong>rotated_labels</strong> -- Whether to draw rotated grid labels.
+Default is <code class="docutils literal notranslate"><span class="pre">True</span></code> to draw these.</p></li>
+<li><p><strong>use_tex</strong> -- Whether to use an external LaTeX installation for text
+rendering instead of Matplotlib's built-in MathText renderer.
+Default is <code class="docutils literal notranslate"><span class="pre">False</span></code> to not use this.</p></li>
+<li><p><strong>font_family</strong> -- Matplotlib font family used for plot text, e.g.
+<code class="docutils literal notranslate"><span class="pre">&quot;serif&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;sans-serif&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;monospace&quot;</span></code>.
+Default is Matplotlib's default font family.</p></li>
+</ul>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>Calling <code class="docutils literal notranslate"><span class="pre">setvars()</span></code> without arguments resets all configuration
+variables to their defaults. Supplying keyword arguments resets
+all configuration variables to their defaults before applying
+the specified overrides.</p>
+<p>Enabling <code class="docutils literal notranslate"><span class="pre">use_tex</span></code> requires an external LaTeX installation and
+any additional dependencies required by Matplotlib. The font
+configuration is applied through Matplotlib's global <code class="docutils literal notranslate"><span class="pre">rcParams</span></code>
+and therefore also affects plots created outside cf-plot.</p>
 </dd></dl>
 
 </section>

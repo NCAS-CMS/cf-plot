@@ -48,7 +48,7 @@
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
     <link rel="next" title="Configuration guide" href="configuration_guide.html" />
-    <link rel="prev" title="Example 44: NEMO data on a curvilinear T grid" href="examples/example_44.html" />
+    <link rel="prev" title="Example 45: LaTeX typesetting" href="examples/example_45.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
@@ -539,8 +539,14 @@
 <tr class="row-even"><td><p><a class="reference internal" href="api/gset.html#cfplot.gset" title="cfplot.gset"><code class="xref py py-obj docutils literal notranslate"><span class="pre">cfplot.gset</span></code></a></p></td>
 <td><p>Set plot limits for non-longitude-latitude plots.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="api/levs.html#cfplot.levs" title="cfplot.levs"><code class="xref py py-obj docutils literal notranslate"><span class="pre">cfplot.levs</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/gvals.html#cfplot.gvals" title="cfplot.gvals"><code class="xref py py-obj docutils literal notranslate"><span class="pre">cfplot.gvals</span></code></a></p></td>
+<td><p>Generate sensible tick values between two limits.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="api/levs.html#cfplot.levs" title="cfplot.levs"><code class="xref py py-obj docutils literal notranslate"><span class="pre">cfplot.levs</span></code></a></p></td>
 <td><p>Set or clear the contour levels stored in shared plotting state.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/mapaxis.html#cfplot.mapaxis" title="cfplot.mapaxis"><code class="xref py py-obj docutils literal notranslate"><span class="pre">cfplot.mapaxis</span></code></a></p></td>
+<td><p>Generate longitude or latitude axis ticks and labels.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="api/mapset.html#cfplot.mapset" title="cfplot.mapset"><code class="xref py py-obj docutils literal notranslate"><span class="pre">cfplot.mapset</span></code></a></p></td>
 <td><p>Set map plotting parameters in shared state.</p></td>
@@ -552,7 +558,7 @@
 <td><p>Reset plotting state to the default configuration.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="api/setvars.html#cfplot.setvars" title="cfplot.setvars"><code class="xref py py-obj docutils literal notranslate"><span class="pre">cfplot.setvars</span></code></a></p></td>
-<td><p>Set shared plotting variables from defaults plus explicit overrides.</p></td>
+<td><p>Set plotting variables and their defaults.</p></td>
 </tr>
 </tbody>
 </table>
@@ -574,7 +580,7 @@
 <div class="pst-scrollable-table-container"><table class="autosummary longtable table">
 <tbody>
 <tr class="row-odd"><td><p><a class="reference internal" href="api/add_cyclic.html#cfplot.add_cyclic" title="cfplot.add_cyclic"><code class="xref py py-obj docutils literal notranslate"><span class="pre">cfplot.add_cyclic</span></code></a></p></td>
-<td><p>Add a cyclic longitude column if the grid doesn't span the full 360°.</p></td>
+<td><p>Add a cyclic longitude column if the grid doesn't span full 360 degrees.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="api/calculate_levels.html#cfplot.calculate_levels" title="cfplot.calculate_levels"><code class="xref py py-obj docutils literal notranslate"><span class="pre">cfplot.calculate_levels</span></code></a></p></td>
 <td><p>Calculate contour levels automatically from field data.</p></td>
@@ -690,12 +696,12 @@ us know and we may be able to support them again.</p>
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="examples/example_44.html"
+       href="examples/example_45.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">Example 44: NEMO data on a curvilinear T grid</p>
+        <p class="prev-next-title">Example 45: LaTeX typesetting</p>
       </div>
     </a>
     <a class="right-next"
