@@ -3,9 +3,11 @@ from copy import deepcopy
 
 import cartopy.crs as ccrs
 import cf
+import matplotlib.colors
 import numpy as np
 
 from . import utility
+from .colour import get_colour_scale_map
 from .layout_runtime import ensure_runtime_session, finalize_runtime_session
 from .map_runtime import (
     _apply_current_map_title,
@@ -18,6 +20,26 @@ from .state import plotvars
 from .validate import _check_data
 
 logger = logging.getLogger(__name__)
+
+
+def _configured_cmap() -> matplotlib.colors.ListedColormap:
+    """Return the colormap for the configured colour scale.
+
+    Builds the same colormap the colour bar uses, from the scale set
+    with ``cscale``, including the under/over extremes for the current
+    levels extension setting.
+    """
+    cmap = matplotlib.colors.ListedColormap(get_colour_scale_map())
+
+    extremes = {}
+    if plotvars.levels_extend in ("min", "both"):
+        extremes["under"] = plotvars.cs[0]
+    if plotvars.levels_extend in ("max", "both"):
+        extremes["over"] = plotvars.cs[-1]
+    if extremes:
+        cmap = cmap.with_extremes(**extremes)
+
+    return cmap
 
 
 def stream(
@@ -116,6 +138,11 @@ def stream(
         plotargs["linewidth"] = linewidth
     if color is not None:
         plotargs["color"] = color
+        if not isinstance(color, str):
+            # Colour values through the configured colour scale so
+            # the streamlines match the colour bar, rather than
+            # falling back to the matplotlib default colormap.
+            plotargs["cmap"] = _configured_cmap()
     if arrowsize is not None:
         plotargs["arrowsize"] = arrowsize
     if arrowstyle is not None:
